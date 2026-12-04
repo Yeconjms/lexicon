@@ -2162,8 +2162,13 @@ function render(done){
   const gate = FB.ready && !AUTH.uid && !isSolo();
   const wait = FB.ready && AUTH.uid && AUTH.approved === false && !isSolo();
   $("#nav").style.display = (gate || wait) ? "none" : "";
-  if(gate){ $("#main").innerHTML = viewLogin(); $("#streak").textContent=""; paintSync(); return; }
-  if(wait){ $("#main").innerHTML = viewPending(); $("#streak").textContent=""; paintSync(); return; }
+  /* 이 둘은 아래 `.wide` 토글까지 못 가므로 여기서 직접 떼어 냅니다 —
+     훑기 화면(넓힘)에서 로그아웃하면 로그인 칸이 1,180px 로 벌어졌습니다 */
+  if(gate||wait){
+    $("#app").classList.remove("wide");
+    $("#main").innerHTML = gate ? viewLogin() : viewPending();
+    $("#streak").textContent=""; paintSync(); return;
+  }
   $("#streak").textContent = streak()>0 ? streak()+"일 연속" : "";
   const n=dueToday().length+freshList().length, b=$("#duebadge");
   if(S){ b.textContent="●"; b.classList.remove("hide"); }
@@ -5300,8 +5305,12 @@ const BOOK = { pack:"해커스 보카", max:30,
      4 = 2026-12, 파일은 그대로. **제 Day 팩에서 빠져나간 교재 단어를 돌려놓기
          위해** 올린다. 이미 rev 3 을 받은 기기는 다시 읽을 일이 없어서,
          고친 코드가 돌 기회 자체가 없었다 (Day 01 이 57개가 아니라 43개로
-         보이던 것) */
-  rev:4,
+         보이던 것)
+     5 = 2026-12, 파일은 그대로. rev 4 는 **교재 안에서 어긋난 것만** 되돌려서
+         정작 많은 쪽 — 교재가 오기 전부터 사용자 팩에 있던 단어 — 을 그대로
+         두었다. 실제 기기에서 30일 전부가 5~14개씩 모자랐다. 이제 바깥에
+         있던 것도 되돌린다 */
+  rev:5,
   file:n=>"해커스보카-Day"+String(n).padStart(2,"0")+".txt" };
 let bookBusy=false;
 
@@ -5330,19 +5339,32 @@ async function pullBook(){
         const cur=have.get(k);
         if(cur){
           if(fillCard(cur,it)) filled++;
-          /* **교재 단어가 제 Day 팩에서 빠져 있으면 돌려놓습니다.**
-             `fillCard()` 는 분류가 비어 있을 때만 채우고, 이미 다른 팩에 있으면
-             교재 팩을 **태그로만** 남깁니다. 그래서 같은 교재 단어가 다른 Day 팩에
-             들어가 있으면 그 Day 는 영영 모자란 채로 남습니다 —
-             "Day 01 이 57개가 아니라 43개" 가 이것입니다.
-             **교재 안(`해커스 보카/…`)에서 어긋난 것만** 되돌립니다.
-             사용자가 자기 팩으로 옮겨 둔 것은 건드리지 않고 세기만 합니다 */
+          /* **교재 단어는 제 Day 팩에 있어야 합니다.**
+             `fillCard()` 는 이미 팩이 있는 카드에 교재 팩을 **태그로만** 남깁니다.
+             그래서 그 단어를 전에 다른 팩에 넣어 두었으면 그 Day 는 영영
+             모자란 채로 남습니다 — "Day 01 이 57개가 아니라 43개" 가 이것입니다.
+             실제 기기에서 **30일 전부가 5~14개씩** 모자랐습니다(1,701 중 약 270개).
+             쓰던 단어장과 교재가 겹치는 만큼 그대로 빠진 것입니다.
+
+             예전에는 교재 안(`해커스 보카/…`)에서 어긋난 것만 되돌리고 바깥은
+             "사용자의 선택" 이라며 두었는데, **사용자가 그 단어를 그 팩에 넣은
+             것이 아니라 교재가 오기 전부터 있던 것**이라 결과는 그냥 누락이었습니다.
+             지금은 바깥에 있던 것도 제 Day 로 옮기되 **원래 팩 이름을 태그로
+             남겨** 어디 있던 것인지 잃지 않게 합니다. 팩은 하나뿐이라 둘 다
+             가질 수는 없습니다 */
           const want=String(it.pack||""), nowp=String(cur.pack||"");
           if(want && nowp!==want){
-            if(nowp===BOOK.pack || nowp.startsWith(BOOK.pack+"/")){
-              cur.pack=want; touch(cur); moved++;
-            } else outside++;
+            const inBook = nowp===BOOK.pack || nowp.startsWith(BOOK.pack+"/");
+            if(!inBook && nowp){
+              const tg=Array.isArray(cur.tags)?cur.tags.slice():[];
+              if(!tg.includes(nowp)) tg.push(nowp);
+              cur.tags=tg; outside++;
+            } else moved++;
+            cur.pack=want; touch(cur);
           }
+          /* 옮겨 왔으면 `fillCard()` 가 붙여 둔 교재 팩 태그는 군더더기입니다 */
+          if(Array.isArray(cur.tags) && cur.tags.includes(cur.pack))
+            cur.tags=cur.tags.filter(t=>t!==cur.pack);
           return;
         }
         const c=newCard(it); D.cards.push(c); have.set(k,c); added++;
@@ -5361,8 +5383,8 @@ async function pullBook(){
   toast([ "Day "+days+"일치 확인",
           added?added+"개 추가":"", filled?filled+"개 채움":"",
           moved?moved+"개 제자리로":"",
-          outside?outside+"개는 다른 팩에 있습니다":"" ]
-        .filter(Boolean).join(" · ") + (added||filled||moved?"":" · 빠진 것 없음"));
+          outside?outside+"개를 다른 팩에서 되돌림(원래 팩은 태그로 남김)":"" ]
+        .filter(Boolean).join(" · ") + (added||filled||moved||outside?"":" · 빠진 것 없음"));
 }
 
 /** 새 Day 가 올라왔는지 **조용히** 살펴보고, 있으면 받아 옵니다.
