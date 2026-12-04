@@ -5932,9 +5932,24 @@ load(); authLoad(); render(); paintSync(); initPullRefresh();
 /* 새 Day 가 올라왔으면 조용히 받아 옵니다 (bookAutoCheck 의 설명 참고).
    화면을 먼저 그린 뒤에 돌려 첫 그림이 늦어지지 않게 합니다 */
 setTimeout(bookAutoCheck, 1200);
-/* 첫 손짓에 음성 엔진을 깨웁니다 */
-addEventListener("touchend", unlockTTS, {once:true, passive:true});
-addEventListener("mousedown", unlockTTS, {once:true});
+/* **깨우기를 아무 탭에나 걸면 안 됩니다.** 예전에는 첫 `touchend`·`mousedown` 하나에
+   걸어 뒀는데, iOS 는 `speechSynthesis.speak()` **한 번으로 오디오 세션을 가져가
+   듣고 있던 음악을 멈춥니다.** 단어장에서 뜻을 들추려고 단어를 눌렀을 뿐인데
+   음악이 끊겼습니다 — 사용자가 "단어장 보면서 노래 듣는 게 안 된다" 고 한 것이 이것입니다.
+   2026-12 실측: 단어를 한 번 누르면 무음 발화(`" "` volume 0)가 그대로 나갔습니다.
+
+   그래서 **소리를 낼 조작에만** 겁니다. `pointerdown` 은 `click` 보다 먼저 오므로
+   같은 손짓 안에서 엔진이 깨어 있고, 그 사이(보통 50~150ms)에 깨우기 발화의
+   `cancel()` 이 끝나 **첫 발음이 삼켜지지도 않습니다.**
+   뒤집기는 `자동 발음` 이 켜져 있을 때만 소리를 내므로 그때만 겁니다. */
+const SPEAK_TRIGGERS =
+  '[data-a="say"],[data-a="say-w"],[data-a="dict-say"],[data-a="test-voice"]';
+addEventListener("pointerdown", e=>{
+  const t = e.target.closest && e.target.closest(SPEAK_TRIGGERS+',[data-a="flip"]');
+  if(!t) return;
+  if(t.dataset.a === "flip" && !D.s.autoSpeak) return;   // 소리를 안 낼 뒤집기
+  unlockTTS();
+}, {passive:true});
 if(FB.ready && AUTH.uid) ensureAccess().then(()=>{ render(); admCheckNew();
   if(AUTH.approved){ greet(); syncNow(true); } });
 else if(!FB.ready || isSolo()) setTimeout(greet, 260);
