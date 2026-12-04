@@ -54,3 +54,5 @@
 | ravage | 파괴하다 | The large hurricane that ravaged the city of New Orleans caused extensive flooding. |  | Day02;동사;별1 | 해커스 보카/Day 02 | destroy, demolish, devastate, ruin |  | [rǽvidʒ] |
 | authority | 권위자, 대가 | The keynote speaker of the seminar was an authority on cultural anthropology. | adj. authoritative | Day02;명사;별1 | 해커스 보카/Day 02 | expert, master, specialist |  | [əθɔ́ːrəti] |
 | plug | 메우다, 채우다 | The townspeople plugged the old, unused well with concrete so no one would fall in accidentally. |  | Day02;동사;별1 | 해커스 보카/Day 02 | fill up, stuff, pack |  | [plʌg] |
+| discrepancy | 불일치 | Check your tax forms to ensure there is no discrepancy between your reported and actual income. |  | Day02;명사;별1 | 해커스 보카/Day 02 | inconsistency, disparity, dissimilarity |  | [diskrépənsi] |
+| elucidate | (명료하게) 설명하다 | Dr. Magness further elucidated the topic of his lecture on mink farming through a series of examples. |  | Day02;동사;별1 | 해커스 보카/Day 02 | clarify, explain, make clear |  | [ilúːsədèit] |

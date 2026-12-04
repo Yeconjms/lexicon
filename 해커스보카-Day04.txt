@@ -56,3 +56,4 @@
 | threat | 위협 | Rabbits' large ears give them excellent hearing that allows them to detect any threats in their environment. | v. threaten | Day04;명사;별1 | 해커스 보카/Day 04 | intention to harm, menace |  | [θret] |
 | foul | 더럽히다 | During the Industrial Revolution, the smoke from factories fouled the air of many urban areas. |  | Day04;동사;별1 | 해커스 보카/Day 04 | pollute, contaminate |  | [faul] |
 | prey | 희생자 | Elderly people are often the prey of phone scams and identity theft. |  | Day04;명사;별1 | 해커스 보카/Day 04 | victim, take advantage of, exploit |  | [prei] |
+| practically | 거의 | By the 1970s, brown pelicans were practically extinct in the US. |  | Day04;부사;별1 | 해커스 보카/Day 04 | nearly |  | [præktikəli] |

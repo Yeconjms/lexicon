@@ -55,3 +55,4 @@
 | lessen | 줄이다 | Seatbelts lessen the risk of injury in the event of an accident. |  | Day25;동사;별1 | 해커스 보카/Day 25 | reduce, abate, diminish |  | [lesn] |
 | upset | 불안하게 하다 | News of the deadly terrorist attacks in the city upset people across the world. | upset the ship (뒤엎다) | Day25;동사;별1 | 해커스 보카/Day 25 | disturb, agitate, unsettle, worry, tip over, overturn |  | [ʌpsét] |
 | accrete | 하나로 합쳐지다 | If matter in space accretes enough, it can form planets. |  | Day25;동사;별1 | 해커스 보카/Day 25 | come together, accumulate |  | [əkríːt] |
+| uninterrupted | 연속적인, 끊임없는 | Ideally, adults should get 8 hours of uninterrupted sleep each night. |  | Day25;형용사;별1 | 해커스 보카/Day 25 | steady, ceaseless, incessant |  | [ʌnintərʌ́ptid] |

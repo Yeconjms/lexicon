@@ -56,3 +56,4 @@
 | merchandise | 상품 | The thieves stole merchandise worth thousands of dollars from the store. | merchandise a new product (매매하다) | Day28;명사;별1 | 해커스 보카/Day 28 | goods, product, commodity, market, trade |  | [mə́ːrtʃəndàiz] |
 | delicate | 깨지기 쉬운 / 섬세한 | The tea cups were so delicate that Sheila used them only for decoration. |  | Day28;형용사;별1 | 해커스 보카/Day 28 | fragile, brittle / dainty, exquisite, fine |  | [délikət] |
 | promising | 유망한 | Solar and wind power as energy sources don't look promising for the future. |  | Day28;형용사;별1 | 해커스 보카/Day 28 | likely, hopeful |  | [prámisiŋ] |
+| gesture | 제스처, 몸짓 | The baseball coach communicates with the batter using subtle gestures. |  | Day28;명사;별1 | 해커스 보카/Day 28 | a movement made with the head, hand or arm |  | [dʒéstʃər] |

@@ -55,3 +55,4 @@
 | erroneous | 잘못된 | All of the team agreed that it was an erroneous conclusion. |  | Day05;형용사;별1 | 해커스 보카/Day 05 | wrong, incorrect, mistaken, false |  | [iróuniəs] |
 | proponent | 지지자 | Huxley's grandfather was a famous biologist and proponent of Darwin's theories. |  | Day05;명사;별1 | 해커스 보카/Day 05 | supporter, advocate, adherent, partisan |  | [prəpóunənt] |
 | absolute | 절대적인, 완전한 | Mr. Jones developed a worldwide reputation as an absolute expert in his field of study. |  | Day05;형용사;별1 | 해커스 보카/Day 05 | unqualified, complete, utter |  | [ǽbsəlùːt] |
+| gratify | 만족시키다, 기쁘게 하다 | With its new and unique sound, Beethoven's symphony gratified audiences in Vienna. |  | Day05;동사;별1 | 해커스 보카/Day 05 | satisfy, please |  | [grǽtəfài] |

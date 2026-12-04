@@ -55,3 +55,4 @@
 | replicate | 모사하다, 복제하다 | Janine tried to replicate the clothing style she saw in a fashion magazine. |  | Day06;동사;별1 | 해커스 보카/Day 06 | reproduce, copy, duplicate |  | [réplikèit] |
 | hasty | 황급한, 서두르는 | Overwhelmed by the Russian winter, Napoleon's army performed a hasty retreat out of the country. | v. hasten | Day06;형용사;별1 | 해커스 보카/Day 06 | hurried, rushed |  | [héisti] |
 | representative | 나타내는; 전형적인 | The fact that many celebrities attended the award show was representative of its importance. | v. represent | Day06;형용사;별1 | 해커스 보카/Day 06 | indicative / typical, exemplary, delegate |  | [rèprizéntətiv] |
+| range | 범위 | With the invention of the Internet, the range of media sources increased dramatically. |  | Day06;명사;별1 | 해커스 보카/Day 06 | scope, spectrum, extent |  | [réindʒ] |

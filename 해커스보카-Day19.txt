@@ -56,3 +56,4 @@
 | deficient | 부족한 | Plants may turn from green to yellow if they are deficient in nitrogen. | n. deficiency (결핍) = deprivation, lack | Day19;형용사;별1 | 해커스 보카/Day 19 | not enough, insufficient, inadequate |  | [difíʃənt] |
 | indiscriminately | 무차별로, 가리지 않고 | The police indiscriminately arrested people at the site of the demonstration. |  | Day19;부사;별1 | 해커스 보카/Day 19 | randomly |  | [ìndiskrímənətli] |
 | to some extent | 어느 정도까지 | University students are, to some extent, free to select their own courses. |  | Day19;숙어;별1 | 해커스 보카/Day 19 | within limits |  |  |
+| hierarchical | 계급제의 | The hierarchical structure of large companies may limit innovation. |  | Day19;형용사;별1 | 해커스 보카/Day 19 | arranged in order of |  | [hàiəráːrkikəl] |

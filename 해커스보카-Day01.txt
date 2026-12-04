@@ -53,3 +53,7 @@
 | malleable | 두들겨 펼 수 있는 | When heated to high temperatures, iron and steel become malleable. |  | Day01;형용사;별1 | 해커스 보카/Day 01 | flexible |  | [mǽliəbl] |
 | mean | 의미하다, 나타내다 / 평균 | Harold's remark meant that he would retire from his position at the agency soon. | mean behavior (비열한) | Day01;동사;명사;별1 | 해커스 보카/Day 01 | signify, express, indicate / average / contemptible, despicable |  | [miːn] |
 | exclude | 차단하다, 배제하다 | It's possible to set up the online forum to allow some people to join and to exclude others. | adj. exclusive; adv. exclusively | Day01;동사;별1 | 해커스 보카/Day 01 | keep out, leave out |  | [iksklúːd] |
+| mature | 성숙해지다 | As people mature, their personalities and interests often change. |  | Day01;동사;별1 | 해커스 보카/Day 01 | get older, grow up, age |  | [mətʃúər] |
+| pillar | 기둥 | Classical Roman architecture featured several outdoor pillars surrounding a building. |  | Day01;명사;별1 | 해커스 보카/Day 01 | column, post |  | [pílər] |
+| encroachment | 잠식, 침입 | The encroachment of genetically modified organisms into the food supply worries many consumers. | v. encroach | Day01;명사;별1 | 해커스 보카/Day 01 | (gradual) invasion, intrusion |  | [inkróutʃmənt] |
+| no wonder | 놀랄 일이 아닌 | Over eight million people live in New York City, so no wonder it is crowded. |  | Day01;숙어;별1 | 해커스 보카/Day 01 | unsurprisingly, unsurprising |  |  |

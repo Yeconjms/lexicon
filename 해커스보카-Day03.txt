@@ -55,3 +55,4 @@
 | enthusiastic | 열광적인 | The citizenry was enthusiastic about the decision to cut taxes by 10 percent. |  | Day03;형용사;별1 | 해커스 보카/Day 03 | eager, ardent, zealous |  | [inθùːziǽstik] |
 | loose | 느슨한 | The office dress code was loose and allowed employees to wear jeans and T-shirts. |  | Day03;형용사;별1 | 해커스 보카/Day 03 | not strict, relaxed, slack, disentangle |  | [luːs] |
 | portrait | 초상화 | Art students study how to draw portraits that capture the subject's personality. | v. portray | Day03;명사;별1 | 해커스 보카/Day 03 | picture |  | [pɔ́ːrtrit] |
+| terminology | 전문 용어 | Science articles that are meant for a general audience should avoid complex terminology. | v. term | Day03;명사;별1 | 해커스 보카/Day 03 | vocabulary, jargon, language |  | [tə̀ːrmənálədʒi] |
