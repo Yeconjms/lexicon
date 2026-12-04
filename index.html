@@ -5233,7 +5233,10 @@ async function pullBook(){
       });
     }
   } finally { bookBusy=false; }
-  if(days){ syncPacks(); save(); }
+  /* **방금 읽은 것이 지금 판입니다.** 안 찍어 두면 `bookAutoCheck()` 가
+     "판이 올라갔다" 고 보고 30개 파일(400KB)을 한 번 더 받습니다 —
+     막 받은 새 사용자가 바로 그 경우입니다 */
+  if(days){ D.s.bookRev = BOOK.rev; syncPacks(); save(); }
   render();
   if(!days){ toast(netErr?"받지 못했습니다 — 인터넷 연결을 확인하세요":"받을 교재 파일이 없습니다"); return; }
   toast([ "Day "+days+"일치 확인",
