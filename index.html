@@ -1811,6 +1811,14 @@ function weakList(p){ return active().filter(c=>inScope(c,p) && (c.lapses>0||(c.
 function sweepList(p){ return active().filter(c=>inScope(c,p))
   .sort((a,b)=>b.lapses-a.lapses||(a.correct/(a.seen||1))-(b.correct/(b.seen||1))); }
 
+/** 제자리에서 섞은 **사본**을 돌려줍니다 (피셔-예이츠).
+    원본을 건드리면 `dueAll()` 의 due 오름차순이 깨져 상한을 자를 때
+    밀린 것부터 나오지 않게 됩니다. */
+function shuffled(a){ a=a.slice();
+  for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1));
+    const t=a[i]; a[i]=a[j]; a[j]=t; }
+  return a; }
+
 function buildQueue(o){
   o=o||{};
   let ids;
@@ -1819,8 +1827,18 @@ function buildQueue(o){
   else{
     /* over = 오늘 상한을 넘겨 이어서 하기. 차례가 된 것은 전부, 신규도 전부 꺼냅니다.
        일정 계산은 그대로이므로 넘겨서 해도 간격이 망가지지 않습니다 */
-    const due=o.over?dueAll(o.pack):dueToday(o.pack);
-    const fr =o.over?freshAll(o.pack):freshList(o.pack);
+    /* **순서를 섞습니다 — 꺼낼 카드가 바뀌는 것이 아닙니다.**
+       어떤 카드가 오늘 나오는지는 `dueToday()`·`freshList()` 가 정한 그대로이고,
+       나오는 **차례만** 바뀝니다. 그래서 상한을 자를 때 밀린 것부터 나오는 성질과
+       하루 신규 개수가 그대로 유지됩니다. 자른 **뒤에** 섞는 이 순서를 뒤집지 말 것.
+       교재는 파일 순서가 곧 카드 순서라, 섞지 않으면 Day 01 을 늘 `exploit` 부터
+       외우게 되어 앞 단어가 다음 단어를 떠올리는 신호가 됩니다.
+       Anki 도 복습 정렬 기본값이 `Due date, then random` 이다.
+       **훑기(`sweep`)와 오답 집중(`focus`)은 섞지 않습니다** — 훑기는 교재 순서대로
+       쭉 훑어보는 것이 목적이고(사용자가 그대로 두라고 했다), 오답 집중은 약한
+       것부터 나와야 뜻이 있습니다. */
+    const due=shuffled(o.over?dueAll(o.pack):dueToday(o.pack));
+    const fr =shuffled(o.over?freshAll(o.pack):freshList(o.pack));
     ids=[]; let i=0;
     due.forEach((c,k)=>{ ids.push(c.id); if(k%3===2&&i<fr.length) ids.push(fr[i++].id); });
     while(i<fr.length) ids.push(fr[i++].id);
