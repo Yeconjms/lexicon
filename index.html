@@ -1675,7 +1675,20 @@ function fuzzIvl(raw, c, minI){
     하한이 사슬로 묶여 있어 애매 < 알아 < 쉬움 순서가 항상 지켜집니다 */
 function reviewIvls(c){
   const sched = Math.max(c.interval||0, 1);
-  const late  = Math.max(0, Math.floor((Date.now()-(c.due||Date.now()))/DAY));
+  /* **늦은 일수는 예정 간격까지만 인정합니다.** Anki 는 `(예정 + 늦은일/2)×EF` 로
+     늦은 날을 **전부** 기억의 증거로 칩니다 — "40일 만에 맞혔으면 40일을 기억한
+     것" 이라는 논리입니다. 그 논리는 **사용자가 스스로 미뤘을 때만** 맞습니다.
+     이 앱에서 밀리는 주된 이유는 `maxReview` 상한이 오늘 몫을 다음 날로 넘기는
+     것이고(그래서 "상한은 일을 미룰 뿐 줄이지 않는다"), 그건 기억의 증거가 아니라
+     **앱이 만든 지연**입니다. 교재 1,701장이면 늘 밀려 있으므로 그대로 두면
+     보너스가 상시로 붙어 간격이 터집니다 — 4일짜리를 40일 만에 맞히면 알아가
+     **56일**, 쉬움이 **135일** 이 됐습니다. 사용자가 "갑자기 날짜가 너무
+     길어졌다" 고 한 것이 이것입니다.
+     상한을 예정 간격으로 두면 알아는 최대 `1.5×예정×EF`, 쉬움은 `2×예정×EF×1.3`
+     까지만 오릅니다. **제때 본 카드(늦음 0)는 하나도 달라지지 않습니다** —
+     Anki 와 같은 값 그대로입니다. */
+  const raw   = Math.max(0, Math.floor((Date.now()-(c.due||Date.now()))/DAY));
+  const late  = Math.min(raw, sched);
   const ef    = c.ef || 2.5;
   const hard = fuzzIvl(sched*ANKI.hardMult*ANKI.ivlMult, c, sched+1);
   const good = fuzzIvl((sched+late/2)*ef*ANKI.ivlMult, c, hard+1);
