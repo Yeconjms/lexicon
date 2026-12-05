@@ -990,6 +990,42 @@ function fixLoaded(){
     if(c.mark===undefined) c.mark=0; });
   if(!D.packDel) D.packDel = {};
   migrateLog(); syncPacks(); autoSolo();
+  /* 당긴 것이 있으면 바로 저장합니다. 안 하면 `updatedAt` 만 올려 둔 채 끝나
+     열 때마다 같은 카드를 다시 만집니다 (결과는 같지만 동기화에 군더더기입니다) */
+  if(clampSolo()) save();
+}
+
+/** 교재 카드의 간격을 **그 암기장의 상한으로 당겨 둡니다.**
+
+    `ANKI.bookMaxIvl` 은 앞으로 매길 간격만 막습니다. 그런데 교재 팩에는
+    **이미 60~190일을 받아 둔 카드**가 들어 있습니다 — 2026-12 의 팩 복구(`rev 5`)가
+    "교재가 오기 전부터 내 단어장에 있던 교재 단어" 를 제 Day 로 되돌렸고, 그 카드들은
+    내 단어로 오래 공부해 성숙해 있었기 때문입니다. 사용자가 "어느 순간 갑자기 80일
+    막 이런 식으로 날짜 개념이 도입됐다" 고 한 것이 이것입니다.
+
+    **보이는 숫자만의 문제가 아닙니다.** `dueAll`·`freshAll` 이 둘 다 `due<=now` 를
+    보므로 그 카드는 **Day 암기에 아예 안 나옵니다.** 실측 — Day 01 에 성숙한 카드
+    14장이 섞이면 단어는 57개인데 암기에서는 43장만 나왔습니다.
+
+    그래서 상한을 넘는 교재 카드는 **마지막으로 본 날**(`예정일 − 그때의 간격`)
+    기준으로 상한만큼 다시 잡습니다. 어제 본 카드는 21일 뒤, 두 달 전에 본 카드는
+    바로 오늘입니다. `Math.min` 으로 **당기기만** 하므로 예정일이 멀어지는 일은 없습니다.
+
+    - **진도는 건드리지 않습니다** — `seen`·`correct`·`reps`·`ef`·`st`·`lapses` 그대로입니다.
+    - 상한 이하인 카드는 `due` 계산이 항상 제자리라 **여러 번 돌려도 안전합니다.**
+      그래서 `fixLoaded()` 에서 매번 불러도 됩니다 (첫 번째 뒤로는 바뀌는 카드가 없습니다).
+    - 교재 지정을 "없음" 으로 바꾸면 당겨진 간격은 그대로 남습니다. 되돌릴 근거가
+      없어서입니다 — 짧아진 간격은 틀린 값이 아니고, 맞히면 다시 늘어납니다. */
+function clampSolo(){
+  if(!D.s.soloPack) return 0;
+  const cap = ANKI.bookMaxIvl, now = Date.now(); let n = 0;
+  D.cards.forEach(c=>{
+    if((c.interval||0) <= cap || !inPack(c, D.s.soloPack)) return;
+    const last = (c.due||now) - c.interval*DAY;   /* 마지막으로 본 날 */
+    c.due = Math.min(c.due||now, last + cap*DAY);
+    c.interval = cap; touch(c); n++;
+  });
+  return n;
 }
 
 /** 해커스 보카처럼 **따로 두어야 할 팩**이 처음 들어오면 한 번만 자동으로 잡아 줍니다.
@@ -2045,7 +2081,14 @@ function startSession(o){
      noSched:o.kind!=="review", force:o.force||"", over:!!o.over,
      result:null, right:0, input:""};
   S.mode=modeFor(byId(q[0]));
-  view="study"; render(); afterCard();
+  /* **교재 전용 화면에서 시작했으면 거기 남습니다.** 예전에는 무조건 `study` 로
+     바꿔서, 교재에서 스펠링 시험을 끝내면 **학습 홈으로 튀어나왔습니다** —
+     사용자가 "초록색 토플 단어장에서 스펠링 테스트를 끝냈더니 본 화면 상단에
+     ~개 암기가 끝났다고 나온다" 고 한 것이 이것입니다. 카드는 `study`·`solo`
+     두 화면에서 그려지므로 `solo` 를 그대로 둬도 됩니다.
+     팩 탭처럼 카드를 못 그리는 화면에서는 `study` 로 옮겨야 합니다 */
+  if(view!=="solo") view="study";
+  render(); afterCard();
 }
 
 /** 꺼낼 카드가 없을 때 — **왜 없는지와 무엇을 할 수 있는지**를 알려줍니다.
@@ -2262,7 +2305,7 @@ function render(done){
       +'<button class="btn sm" data-a="resume">학습으로 돌아가기</button></div></div>' : '';
   if((view==="study"||view==="solo") && S) m.innerHTML = viewCard();
   else if(view==="study") m.innerHTML = viewStudyHome(done);
-  else if(view==="solo") m.innerHTML = viewSolo();
+  else if(view==="solo") m.innerHTML = viewSolo(done);
   else if(view==="dict") m.innerHTML = viewDict();
   else if(view==="packs") m.innerHTML = viewPacks();
   else if(view==="manage") m.innerHTML = viewManage();
@@ -2305,6 +2348,33 @@ function render(done){
 }
 
 /* ── 학습 홈 ── */
+/** 세션을 끝낸 뒤의 결과 칸 — 별 다섯 개와 정답률, 남은 장수.
+
+    **학습 홈과 교재 전용 화면이 이 한 곳을 같이 씁니다.** 따로 그리면 한쪽만
+    고쳐져 두 화면이 달라집니다 (`wordBook()` 과 같은 이유입니다).
+
+    `leftLine` 은 **그 화면의 말로 쓴** 남은 몫 한 줄입니다 — 학습 홈은 "오늘",
+    교재 화면은 "고른 범위" 입니다. 여기서 한 문구로 뭉치면 "오늘에 예정된" 처럼
+    어느 한쪽에서 틀린 말이 됩니다. `btn` 은 이어서 할 단추이고, 교재 화면에는
+    바로 아래에 범위가 적힌 자기 시작 단추가 있으므로 넘기지 않습니다 —
+    **같은 일을 하는 단추를 두 개 띄우지 말 것.** */
+function donePanel(done, leftLine, btn){
+  const pct=Math.round(done.right/done.total*100);
+  /* 세션 정답률을 별 다섯 개로 환산합니다 — 40% 미만 1개에서 90% 이상 5개까지 */
+  const sc = pct>=90?5 : pct>=75?4 : pct>=60?3 : pct>=40?2 : 1;
+  return '<div class="panel"><div class="empty" style="padding:26px 16px">'
+    +lexi(sc>=5?"blaze":sc>=4?"joy":sc>=3?"happy":"push",
+          sc>=4?"cheer shine":"cheer", sc>=4?"cheer":"stand")
+    +'<div class="bstars" style="justify-content:center;margin:14px auto 0;width:max-content">'
+    + [0,1,2,3,4].map(i=>'<span class="bstar'+(i<sc?" on":"")+'"'
+        +(i<sc?' style="animation-delay:'+(120+i*110)+'ms"':'')+'>★</span>').join("")
+    +'</div>'
+    +'<h3 style="margin-top:14px">'+done.total+'장 완료</h3>'
+    +'<p>정답률 '+pct+'%'+(done.best?' · 연속 정답 최고 '+done.best+'개':'')
+    +'<br>'+leftLine+'</p>'
+    +(btn||'')
+    +'</div></div>';
+}
 function viewStudyHome(done){
   if(!D.cards.length) return '<div class="panel"><div class="empty">'
     +lexi("sleep","")
@@ -2321,24 +2391,10 @@ function viewStudyHome(done){
   const dt=dueToday();
   const backlog=dueAll().length, today=dt.length, fl=freshList().length, wl=weakList().length;
   const q=buildQueue({kind:"review"}).length;
-  if(done){
-    const left=today+fl;
-    const pct=Math.round(done.right/done.total*100);
-    /* 세션 정답률을 별 다섯 개로 환산합니다 — 40% 미만 1개에서 90% 이상 5개까지 */
-    const sc = pct>=90?5 : pct>=75?4 : pct>=60?3 : pct>=40?2 : 1;
-    h += '<div class="panel"><div class="empty" style="padding:26px 16px">'
-      +lexi(sc>=5?"blaze":sc>=4?"joy":sc>=3?"happy":"push",
-            sc>=4?"cheer shine":"cheer", sc>=4?"cheer":"stand")
-      +'<div class="bstars" style="justify-content:center;margin:14px auto 0;width:max-content">'
-      + [0,1,2,3,4].map(i=>'<span class="bstar'+(i<sc?" on":"")+'"'
-          +(i<sc?' style="animation-delay:'+(120+i*110)+'ms"':'')+'>★</span>').join("")
-      +'</div>'
-      +'<h3 style="margin-top:14px">'+done.total+'장 완료</h3>'
-      +'<p>정답률 '+pct+'%'+(done.best?' · 연속 정답 최고 '+done.best+'개':'')
-      +(left?('<br><b>오늘 남은 카드 '+left+'장</b>'):'<br>오늘 예정된 카드를 전부 끝냈습니다')+'</p>'
-      +(q?'<button class="btn" data-a="start">이어서 '+q+'장 더 하기</button>':'')
-      +'</div></div>';
-  }
+  if(done){ const left=today+fl;
+    h += donePanel(done,
+      left?('<b>오늘 남은 카드 '+left+'장</b>'):'오늘 예정된 카드를 전부 끝냈습니다',
+      q?'<button class="btn" data-a="start">이어서 '+q+'장 더 하기</button>':''); }
   /* ── 오늘 목표 ── */
   const goalTotal=today+fl+todayDone(), goalDone=todayDone();
   const gp = goalTotal? Math.min(1, goalDone/goalTotal) : 0;
@@ -2575,7 +2631,7 @@ function soloLabels(groups, root){
   return ls.map(l=>l.replace(/^Day\s*/i,"") || l);
 }
 
-function viewSolo(){
+function viewSolo(done){
   const root=D.s.soloPack;
   if(!root) return '<div class="panel"><div class="empty"><h3>따로 공부할 팩이 없습니다</h3>'
     +'<p>설정 → 하루 학습량에서 정할 수 있습니다.</p></div></div>';
@@ -2598,7 +2654,11 @@ function viewSolo(){
     .sort((a,b)=>a.pack.localeCompare(b.pack)||a.word.localeCompare(b.word));
   const due=soloQueue(scope).length;
 
-  let h='<div class="panel solopanel">'
+  /* 끝낸 결과를 **맨 위에** 둡니다. 아래 진도 줄과 시작 단추가 그대로 있으므로
+     이어서 할 단추는 넘기지 않습니다 (`donePanel()` 설명 참고) */
+  let h=(done?donePanel(done,
+      due?('<b>고른 범위에 남은 카드 '+due+'장</b>'):'고른 범위를 전부 끝냈습니다', ""):"")
+    +'<div class="panel solopanel">'
     +'<div class="row" style="justify-content:space-between;align-items:baseline">'
     +'<div class="h2" style="margin:0">'+esc(root)+'</div>'
     +'<button class="linkish" data-a="solo-back">학습으로</button></div>';
@@ -5438,14 +5498,18 @@ async function pullBook(){
      **다만 통신이 한 번이라도 실패했으면 찍지 않습니다.** 예전에는 받기 전에
      미리 찍어 두어서, 그 순간 연결이 끊기면 그 판이 **영영 안 들어왔습니다** */
   if(days && !netErr){ D.s.bookRev = BOOK.rev; }
+  /* 되돌려 온 카드가 내 단어로 성숙해 있었으면 간격이 60~190일입니다 —
+     그대로 두면 Day 암기에 아예 안 나옵니다. `clampSolo()` 설명을 볼 것 */
+  const pulled = days ? clampSolo() : 0;
   if(days){ syncPacks(); save(); }
   render();
   if(!days){ toast(netErr?"받지 못했습니다 — 인터넷 연결을 확인하세요":"받을 교재 파일이 없습니다"); return; }
   toast([ "Day "+days+"일치 확인",
           added?added+"개 추가":"", filled?filled+"개 채움":"",
           moved?moved+"개 제자리로":"",
-          outside?outside+"개를 다른 팩에서 되돌림(원래 팩은 태그로 남김)":"" ]
-        .filter(Boolean).join(" · ") + (added||filled||moved||outside?"":" · 빠진 것 없음"));
+          outside?outside+"개를 다른 팩에서 되돌림(원래 팩은 태그로 남김)":"",
+          pulled?pulled+"개 간격을 암기장 상한("+ANKI.bookMaxIvl+"일)으로 당김":"" ]
+        .filter(Boolean).join(" · ") + (added||filled||moved||outside||pulled?"":" · 빠진 것 없음"));
 }
 
 /** 새 Day 가 올라왔는지 **조용히** 살펴보고, 있으면 받아 옵니다.
@@ -6092,7 +6156,7 @@ document.addEventListener("change", e=>{
   /* 따로 공부할 팩 — **학습 화면에서** 고릅니다. `soloInit` 을 세워 두지 않으면
      `autoSolo()` 가 다음에 열 때 교재를 다시 집어 사용자의 선택을 덮습니다 */
   if(e.target.id==="h-solo"){ D.s.soloPack=e.target.value||""; D.s.soloInit=true;
-    soloDays=[]; soloAll=false; save(); render(); return; }
+    soloDays=[]; soloAll=false; clampSolo(); save(); render(); return; }
   if(e.target.id==="s-new"){ D.s.dailyNew=Math.max(0,+e.target.value||0); save(); render(); return; }
   if(e.target.id==="s-max"){ D.s.maxReview=Math.max(0,+e.target.value||0); save(); render(); return; }
   if(e.target.id==="s-gkey"){ D.s.geminiKey=e.target.value.trim(); save(); return; }
