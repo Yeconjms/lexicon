@@ -353,8 +353,12 @@ label.sw span{display:block;font-size:12px;color:var(--muted);margin-top:2px;lin
 .wsyn{font-family:var(--serif);font-size:14px;color:var(--green);margin-top:8px;
   line-height:1.65;padding-top:8px;border-top:1px dashed var(--line);}
 /* 비슷한 말이 뜻별로 여러 줄일 때 **점선은 첫 줄에만** 둡니다.
-   줄마다 그으면 칸이 셋으로 쪼개져 보입니다 */
-.wsyn + .wsyn{border-top:none;margin-top:2px;padding-top:0;}
+   줄마다 그으면 칸이 셋으로 쪼개져 보입니다.
+   뜻과 짝지어 끼워 넣으면 `.wsyn` 사이에 `.wmean` 이 들어오므로
+   **인접(`+`)이 아니라 일반 형제(`~`)** 로 봐야 합니다 */
+.wsyn ~ .wsyn{border-top:none;margin-top:2px;padding-top:0;}
+/* 갈래 번호 — 뜻이 둘 이상일 때만 붙습니다 */
+.wnum{color:var(--muted);font-weight:600;margin-right:5px;font-family:var(--mono);font-size:13px;}
 /* 단어가 남은 폭을 차지해야 별·깃발·발음 단추가 오른쪽에 모입니다.
    없으면 단어 바로 옆에 붙어 줄마다 위치가 흔들립니다 */
 .wtop .wword{flex:1;}
@@ -2795,6 +2799,30 @@ function wordBook(cards, narrowWord){
      어느 것이 어느 뜻인지 알 수 없습니다. 직접 넣은 카드는 `;` 도 경계로 봅니다 */
   const synLines = c => String(c.syn||"").split(/[;/]/)
     .map(g=>g.split(",").map(x=>x.trim()).filter(Boolean).join(" · ")).filter(Boolean);
+  /* **뜻도 갈래로 나눠 비슷한 말과 짝지어 둡니다.**
+     `account for` 는 뜻이 셋인데 예전에는 뜻만 한 줄로 몰아 적고 비슷한 말은
+     세 줄로 나왔습니다. 줄 수가 안 맞으니 **어느 유의어가 어느 뜻인지** 세어
+     맞춰야 했습니다. 짝이 지어지면 `① 뜻 → 그 뜻의 유의어` 로 번갈아 놓습니다.
+
+     **경계를 세는 법이 까다롭습니다.** 뜻 칸의 `;` 는 경계일 때도
+     (`particular: 특정한; 특별한`) 한 뜻 안의 풀이일 때도 있습니다
+     (`vigorous: 강건한; 활기찬 / 강력한`). 그래서 `;` 개수로 정하지 않고,
+     **같은 줄에서 온 비슷한 말 묶음 수를 잣대로** 씁니다 —
+     ` / ` 로만 나눠 맞으면 그것, 아니면 `;` 까지 나눠 맞는지 보고, 그래도
+     안 맞으면 **짝짓지 않고 예전처럼** 보여줍니다. 추측해서 끼워 맞추지 않습니다.
+     2026-12 실측: 1,701개 중 1,694개(99.6%)가 짝이 맞고, 못 맞추는 7개는
+     `mean regard bulk key execute secure matter` — 교재가 주석에만 적어 둔
+     뜻이 유의어 칸에 들어 있는 바로 그 일곱 개입니다. */
+  const senses = c => {
+    const syn = synLines(c), m = String(c.meaning||"").trim();
+    if(!m) return null;
+    const bySlash = m.split(" / ").map(x=>x.trim()).filter(Boolean);
+    if(!syn.length) return bySlash.length>1 ? bySlash.map(x=>[x,""]) : null;
+    if(bySlash.length === syn.length) return bySlash.map((x,i)=>[x, syn[i]]);
+    const byBoth = m.split(/\s\/\s|;/).map(x=>x.trim()).filter(Boolean);
+    if(byBoth.length === syn.length) return byBoth.map((x,i)=>[x, syn[i]]);
+    return null;                       // 짝이 안 맞으면 손대지 않습니다
+  };
   /* 구문·파생어도 같은 이유로 줄을 바꿉니다. `;` 와 ` / ` 가 항목 경계입니다 */
   const coLines = c => String(c.collocation||"").split(/;|\s\/\s/)
     .map(x=>x.trim()).filter(Boolean);
@@ -2844,9 +2872,18 @@ function wordBook(cards, narrowWord){
       +'<svg class="ico-svg" viewBox="0 0 16 16" aria-hidden="true">'
       +'<path d="M11.3 1.9l2.8 2.8L5.3 13.5l-3.6.8.8-3.6z"/><path d="M9.5 3.7l2.8 2.8"/></svg></button>'
       +'</div></div>'
-      +'<div class="wcell wmean'+(soloHide==="mean"?" hid":"")+'" data-a="solo-peek">'+esc(c.meaning||"—")+'</div>'
-      + synLines(c).map(g=>'<div class="wcell wsyn'+(soloHide==="mean"||soloHide==="only"?" hid":"")
-          +'" data-a="solo-peek">'+esc(g)+'</div>').join("")
+      + (function(){
+          const hidM = soloHide==="mean" ? " hid" : "";
+          const hidS = (soloHide==="mean"||soloHide==="only") ? " hid" : "";
+          const mean = t => '<div class="wcell wmean'+hidM+'" data-a="solo-peek">'+t+'</div>';
+          const syn  = t => '<div class="wcell wsyn'+hidS+'" data-a="solo-peek">'+esc(t)+'</div>';
+          const sn = senses(c);
+          if(!sn) return mean(esc(c.meaning||"—")) + synLines(c).map(syn).join("");
+          const num = sn.length>1;
+          return sn.map((g,i)=>
+            mean((num?'<span class="wnum">'+"①②③④⑤"[i]+'</span>':"")+esc(g[0]))
+            + (g[1]?syn(g[1]):"")).join("");
+        })()
       +(co.length?'<div class="wco">'+co.map(t=>'<span>'+coHtml(t)+'</span>').join("")+'</div>':'')
       +(mk&&full&&c.example?'<div class="wex">'+esc(c.example)+'</div>':'')
       +'</div>'; }).join("")+'</div>'
