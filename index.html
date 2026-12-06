@@ -277,6 +277,21 @@ label.sw span{display:block;font-size:12px;color:var(--muted);margin-top:2px;lin
 .sa{display:flex;flex-wrap:wrap;gap:7px;align-items:center;justify-content:center;margin-top:11px;}
 .sa b{font-size:12px;font-weight:700;letter-spacing:.04em;opacity:.9;}
 .sa .syn{background:rgba(22,120,90,.26);color:#9BE8CE;}
+/* 뜻이 여럿일 때 **어느 뜻의 비슷한 말인지** 번호로 묶어 줍니다.
+   `<i>` 를 쏘는 이유가 있습니다 — `.sa span` 이 알약 바푙을 주므로
+   `<span>` 으로 두면 번호까지 알약처럼 보여 무엇이 단어인지 헷갈립니다 */
+.sn{font-style:normal;font-family:var(--mono);color:var(--muted);font-size:12.5px;}
+.wordko .sn{font-size:15px;margin-right:3px;color:#9DB2BF;}
+.sa .sn{color:#9DB2BF;}
+/* 뜻이 여럿이면 이름표를 위에 한 번만 적고 그 아래에 뜻마다 한 줄씩 둡니다 */
+.sagrp{margin-top:13px;}
+.sagrp>b{display:block;text-align:center;font-size:12px;font-weight:700;letter-spacing:.04em;opacity:.9;}
+/* 묶음 사이를 묶음 안 줄 사이보다 **더** 띄웁니다.
+   반대로 두면 어디까지가 한 뜻의 것인지 다시 헷갈립니다 */
+.sagrp .sa{margin-top:15px;row-gap:2px;}
+.sagrp .sa:first-of-type{margin-top:6px;}
+.wmore .wpg{display:block;}
+.wmore .sn{font-size:11px;margin-right:4px;}
 .sa .ant{background:rgba(166,57,74,.28);color:#F8BFC8;}
 .sa span{padding:4px 11px;border-radius:99px;font-size:13.5px;font-weight:600;}
 /* 비슷한 말은 토플에서 **실제로 출제되는 것**이라 뒷면의 주인공입니다.
@@ -2472,16 +2487,57 @@ const moreBtn = c => hasExtra(c)
   ? '<button class="xpand'+(moreOn[c.id]?" on":"")+'" data-a="word-more" data-id="'+c.id+'"'
     + ' aria-label="더 보기">⌄</button>'
   : '<span class="xpand ghosted" aria-hidden="true"></span>';
-const pills = (v,k) => {
-  const xs = String(v||"").split(/[;,/]/).map(x=>x.trim()).filter(Boolean).slice(0,6);
-  return xs.length ? xs.map(x=>'<span class="wp '+k+'">'+esc(x)+'</span>').join("") : "";
+/* ── 비슷한 말을 뜻과 짝짓기 ───────────────────────────
+   해커스 보카는 유의어 칸의 ` / ` 가 뜻 경계입니다 — `advocate` 의
+   `promote, speak in favor of / proponent, supporter` 는 앞이 `지지하다`,
+   뒤가 `지지자` 의 것입니다. 직접 넣은 카드는 `;` 도 경계로 봅니다.
+   **한 줄에 몰아 적으면 `proponent`(지지자)가 `지지하다` 의 비슷한 말로
+   읽힙니다** — 사용자가 "유의어가 잘못 매칭돼 있다" 고 한 것이 이것입니다.
+   **단어장·카드 뒷면·목록 자세히가 이 한 곳을 같이 씁니다.**
+   따로 적으면 한쪽만 고쳐져 화면마다 다른 짝을 보여 줍니다 */
+const SENSE_NO = "①②③④⑤⑥⑦⑧⑨";
+const synGroups = c => String(c.syn||"").split(/[;/]/)
+  .map(g=>g.split(",").map(x=>x.trim()).filter(Boolean)).filter(g=>g.length);
+const synLines = c => synGroups(c).map(g=>g.join(" · "));
+/* **경계를 세는 법이 까다롭습니다.** 뜻 칸의 `;` 는 경계일 때도
+   (`particular: 특정한; 특별한`) 한 뜻 안의 풀이일 때도 있습니다
+   (`vigorous: 강건한; 활기찬 / 강력한`). 그래서 `;` 개수로 정하지 않고,
+   **같은 줄에서 온 비슷한 말 묶음 수를 잣대로** 씁니다 — ` / ` 로만 나눠
+   맞으면 그것, 아니면 `;` 까지 나눠 맞는지 보고, 그래도 안 맞으면
+   **짝지지 않고 예전처럼** 보여줍니다. 추측해서 끼워 맞추지 않습니다.
+   2026-12 실측: 1,701개 중 1,694개(99.6%)가 짝이 맞고, 못 맞추는 7개는
+   `mean regard bulk key execute secure matter` — 교재가 주석에만 적어 둔
+   뜻이 유의어 칸에 들어 있는 바로 그 일곱 개입니다 */
+const senses = c => {
+  const g = synGroups(c), m = String(c.meaning||"").trim();
+  if(!m) return null;
+  const bySlash = m.split(" / ").map(x=>x.trim()).filter(Boolean);
+  if(!g.length) return bySlash.length>1 ? bySlash.map(x=>[x,[]]) : null;
+  if(bySlash.length === g.length) return bySlash.map((x,i)=>[x, g[i]]);
+  const byBoth = m.split(/\s\/\s|;/).map(x=>x.trim()).filter(Boolean);
+  if(byBoth.length === g.length) return byBoth.map((x,i)=>[x, g[i]]);
+  return null;                       // 짝이 안 맞으면 손대지 않습니다
+};
+/** 알약 줄. `gs` 를 주면 묶음마다 번호를 앞에 달아 어느 뜻의 것인지
+    보여 줍니다. 잘라낼 때는 남은 자리만큼만 담으므로 한 묶음이 통째로
+    빠지면 그 번호도 안 나옵니다 — 번호만 남아 빈 줄이 되면 더 헷갈립니다 */
+const pills = (v,k,gs) => {
+  const groups = gs || [String(v||"").split(/[;,/]/).map(x=>x.trim()).filter(Boolean)];
+  let left=6; const rows=[];
+  groups.forEach((g,i)=>{ const take=g.slice(0,left); if(!take.length) return; left-=take.length;
+    rows.push([SENSE_NO[i], take.map(x=>'<span class="wp '+k+'">'+esc(x)+'</span>').join("")]); });
+  if(rows.length<2) return rows.length ? rows[0][1] : "";
+  /* 카드 뒷면과 같은 이유로 **묶음마다 줄을 끊습니다** */
+  return rows.map(r=>'<span class="wpg"><i class="sn">'+r[0]+'</i>'+r[1]+'</span>').join("");
 };
 function wordExtra(c){
   if(!hasExtra(c) || !moreOn[c.id]) return "";
   let h = '<div class="wmore">';
   if((c.collocation||"").trim())
     h += '<div class="wrow"><b>함께 쓰는 표현</b><span class="mono">'+esc(c.collocation)+'</span></div>';
-  if((c.syn||"").trim()) h += '<div class="wrow"><b>비슷한 말</b><span>'+pills(c.syn,"syn")+'</span></div>';
+  const sn=senses(c);
+  if((c.syn||"").trim()) h += '<div class="wrow"><b>비슷한 말</b><span>'
+    + pills(c.syn,"syn", (sn&&sn.length>1) ? sn.map(g=>g[1]) : null) + '</span></div>';
   if((c.ant||"").trim()) h += '<div class="wrow"><b>반대말</b><span>'+pills(c.ant,"ant")+'</span></div>';
   return h + '</div>';
 }
@@ -2794,35 +2850,8 @@ const wbFlag = lv => '<svg viewBox="0 0 16 16" width="16" height="16" aria-hidde
 function wordBook(cards, narrowWord){
   const stars=c=>{ const t=(c.tags||[]).find(x=>/^별[123]$/.test(x));
     return t ? '<span class="wstar">'+"★".repeat(+t.slice(1))+'</span>' : ""; };
-  /* **비슷한 말을 뜻별로 나눠 줄을 바꿉니다.** 해커스 보카는 `/` 가 뜻 경계입니다 —
-     `signify, express, indicate / average` 는 뜻이 둘인 단어입니다. 한 줄에 몰아 적으면
-     어느 것이 어느 뜻인지 알 수 없습니다. 직접 넣은 카드는 `;` 도 경계로 봅니다 */
-  const synLines = c => String(c.syn||"").split(/[;/]/)
-    .map(g=>g.split(",").map(x=>x.trim()).filter(Boolean).join(" · ")).filter(Boolean);
-  /* **뜻도 갈래로 나눠 비슷한 말과 짝지어 둡니다.**
-     `account for` 는 뜻이 셋인데 예전에는 뜻만 한 줄로 몰아 적고 비슷한 말은
-     세 줄로 나왔습니다. 줄 수가 안 맞으니 **어느 유의어가 어느 뜻인지** 세어
-     맞춰야 했습니다. 짝이 지어지면 `① 뜻 → 그 뜻의 유의어` 로 번갈아 놓습니다.
-
-     **경계를 세는 법이 까다롭습니다.** 뜻 칸의 `;` 는 경계일 때도
-     (`particular: 특정한; 특별한`) 한 뜻 안의 풀이일 때도 있습니다
-     (`vigorous: 강건한; 활기찬 / 강력한`). 그래서 `;` 개수로 정하지 않고,
-     **같은 줄에서 온 비슷한 말 묶음 수를 잣대로** 씁니다 —
-     ` / ` 로만 나눠 맞으면 그것, 아니면 `;` 까지 나눠 맞는지 보고, 그래도
-     안 맞으면 **짝짓지 않고 예전처럼** 보여줍니다. 추측해서 끼워 맞추지 않습니다.
-     2026-12 실측: 1,701개 중 1,694개(99.6%)가 짝이 맞고, 못 맞추는 7개는
-     `mean regard bulk key execute secure matter` — 교재가 주석에만 적어 둔
-     뜻이 유의어 칸에 들어 있는 바로 그 일곱 개입니다. */
-  const senses = c => {
-    const syn = synLines(c), m = String(c.meaning||"").trim();
-    if(!m) return null;
-    const bySlash = m.split(" / ").map(x=>x.trim()).filter(Boolean);
-    if(!syn.length) return bySlash.length>1 ? bySlash.map(x=>[x,""]) : null;
-    if(bySlash.length === syn.length) return bySlash.map((x,i)=>[x, syn[i]]);
-    const byBoth = m.split(/\s\/\s|;/).map(x=>x.trim()).filter(Boolean);
-    if(byBoth.length === syn.length) return byBoth.map((x,i)=>[x, syn[i]]);
-    return null;                       // 짝이 안 맞으면 손대지 않습니다
-  };
+  /* 비슷한 말을 뜻과 짝짓는 `senses()` · `synLines()` 는 **위에 공용으로** 있습니다 —
+     카드 뒷면과 목록 자세히가 같은 것을 씁니다. 여기 다시 적지 말 것 */
   /* 구문·파생어도 같은 이유로 줄을 바꿉니다. `;` 와 ` / ` 가 항목 경계입니다 */
   const coLines = c => String(c.collocation||"").split(/;|\s\/\s/)
     .map(x=>x.trim()).filter(Boolean);
@@ -2881,8 +2910,8 @@ function wordBook(cards, narrowWord){
           if(!sn) return mean(esc(c.meaning||"—")) + synLines(c).map(syn).join("");
           const num = sn.length>1;
           return sn.map((g,i)=>
-            mean((num?'<span class="wnum">'+"①②③④⑤"[i]+'</span>':"")+esc(g[0]))
-            + (g[1]?syn(g[1]):"")).join("");
+            mean((num?'<span class="wnum">'+SENSE_NO[i]+'</span>':"")+esc(g[0]))
+            + (g[1].length?syn(g[1].join(" · ")):"")).join("");
         })()
       +(co.length?'<div class="wco">'+co.map(t=>'<span>'+coHtml(t)+'</span>').join("")+'</div>':'')
       +(mk&&full&&c.example?'<div class="wex">'+esc(c.example)+'</div>':'')
@@ -2911,9 +2940,23 @@ function viewCard(){
       +'<button class="speak" style="width:56px;height:56px;font-size:21px" data-a="say" data-t="w">♪</button>'+typeBox();
   else front='<div class="wordko">'+esc(c.meaning)+'</div>'+typeBox();   // 예문이 없어진 경우 대체
 
+  /* **뜻이 여럿이면 번호를 달아 어느 뜻의 비슷한 말인지 짚어 줍니다.**
+     `advocate · 지지하다 / 지지자` 의 알약이 `promote · speak in favor of ·
+     argue in support of · proponent · supporter · upholder` 로 다 같은 모양으로
+     나왔습니다. 그러면 `proponent`(지지자)가 동사 `지지하다` 의 비슷한 말로
+     읽힙니다 — 사용자가 "유의어가 잘못 매칭돼 있다" 고 한 것이 이것이고,
+     교재 1,701개 중 **219개**가 걸립니다.
+     **줄은 늘리지 않습니다** — 뜻은 지금처럼 한 줄에 두고 번호 한 글자만
+     붙여, 알약 줄에도 같은 번호를 사이에 넣었습니다
+     ("지저분하거나 조삽하게 되지 않도록 주의하라"). 뜻이 하나면
+     **글자 하나 안 바뀝니다.** 카드 앞면은 그대로 둡니다 — 거긴 비슷한
+     말이 없어 번호가 장식이 됩니다 */
+  const sn=senses(c), multi=!!(sn && sn.length>1);
   let back='<div class="word">'+esc(c.word)+'</div>'
     +(c.ipa?'<div class="ipa">'+esc(c.ipa)+'</div>':'')
-    +'<div class="wordko" style="font-size:19px;margin-top:11px;color:#CFE0EB">'+esc(c.meaning)+'</div>';
+    +'<div class="wordko" style="font-size:19px;margin-top:11px;color:#CFE0EB">'
+    +(multi ? sn.map((g,i)=>'<i class="sn">'+SENSE_NO[i]+'</i>'+esc(g[0])).join(" / ")
+            : esc(c.meaning))+'</div>';
   if(S.result) back+='<div class="verdict v-'+S.result+'">'
     +(S.result==="ok" ? "정답"
      : S.result==="typo" ? ('오타 · 입력 "'+esc(S.input)+'"')
@@ -2930,13 +2973,31 @@ function viewCard(){
          +' 는 비슷한 말이 아닙니다</div>')
      : (S.input?('오답 · 입력 "'+esc(S.input)+'"'):"오답"))+'</div>';
   const saPart=(v,k,label,big)=>{
-    const xs=String(v||"").split(/[;,/]/).map(x=>x.trim()).filter(Boolean);
-    /* 내가 쓴 비슷한 말에 테두리를 둘러 **어느 것을 썼는지** 바로 보이게 합니다 */
+    /* 뜻이 여럿이면 그 묶음을 그대로 쏘니다. `synGroups` 는 `[;/]` 로,
+       여기 알약은 `[;,/]` 로 나눐지만 **안에서 다시 쉬표로 나누므로
+       나오는 알약 문자열은 똑같습니다** — 타이핑으로 맞힌 표시(`S.hits`)가
+       그대로 짝여집니다. 이 점을 깨뜨리지 말 것 */
+    const groups = (k==="syn" && multi) ? sn.map(g=>g[1])
+      : [String(v||"").split(/[;,/]/).map(x=>x.trim()).filter(Boolean)];
+    /* 내가 쓴 비슷한 말에 테두리를 둘러 어느 것을 쏘는지 바로 보이게 합니다 */
     const hit=(S&&(S.result==="syn"||S.result==="partial"||S.result==="ok"))
       ? (S.hits||[]) : [];
-    return xs.length ? '<div class="sa'+(big?" big":"")+'"><b>'+label+'</b>'
-      + xs.slice(0, big?8:5).map(x=>'<span class="'+k
-          +(k==="syn"&&hit.indexOf(x)>=0?" hit":"")+'">'+esc(x)+'</span>').join("") + '</div>' : "";
+    const pill=x=>'<span class="'+k+(k==="syn"&&hit.indexOf(x)>=0?" hit":"")+'">'+esc(x)+'</span>';
+    /* 상한을 10으로 뚝니다 — 예전 8 은 `consume`·`aggregate`(9개)의
+       **마지막 뜻 알약을 통째로 벌렸습니다** */
+    const cls='sa'+(big?" big":""); let left=big?10:5; const rows=[];
+    groups.forEach((g,i)=>{ const take=g.slice(0,left); if(!take.length) return;
+      left-=take.length; rows.push([SENSE_NO[i], take.map(pill).join("")]); });
+    if(!rows.length) return "";
+    /* 뜻이 하나면 **예전 그대로** 이름표와 알약이 한 줄입니다 */
+    if(rows.length<2) return '<div class="'+cls+'"><b>'+label+'</b>'+rows[0][1]+'</div>';
+    /* **여럿이면 뜻마다 한 줄로 끊습니다.** 한 줄에 몰아 넣고 번호만
+       끼우면, 줄바꿈이 번호와 그 알약 사이를 갈라 `③` 다음 줄에 `cause` 가
+       떨어져 **어느 뜻의 것인지 더 알 수 없게 됩니다** — 실제로 그렇게
+       깨졌습니다. 줄 수는 오히려 줄어듭니다 */
+    return '<div class="sagrp"><b>'+label+'</b>'
+      + rows.map(r=>'<div class="'+cls+'"><i class="sn">'+r[0]+'</i>'+r[1]+'</div>').join("")
+      + '</div>';
   };
   /* 순서가 곧 비중입니다. 토플은 "이 단어와 바꿔 쓸 수 있는 것" 을 묻는 시험이라
      **비슷한 말을 뜻 바로 아래, 예문보다 위에** 둡니다.
