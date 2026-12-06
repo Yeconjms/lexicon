@@ -1374,6 +1374,11 @@ function mergeData(p){
        다른 기기에서 그 팩에 넣은 새 단어가 갈 곳을 잃습니다 */
     .filter(q => !D.packDel[q] || D.cards.some(c=>inPack(c,q)));
   syncPacks();
+  /* **합친 뒤에도 교재 간격을 당깁니다.** 아직 새 코드를 못 받은 다른 기기가
+     그 카드를 복습하면 간격 120일이 `updatedAt` 이 더 나중인 쪽으로 돌아옵니다.
+     그러면 그 카드가 다시 Day 암기에서 사라집니다. 여기서 당겨 두면 바로 뒤의
+     `payloadJSON()` 에 실려 **다른 기기에도 퍼집니다.** `clampSolo()` 설명을 볼 것 */
+  clampSolo();
   return {add,upd};
 }
 
@@ -2186,8 +2191,8 @@ function buryCard(){
   S.mode=modeFor(byId(S.queue[S.idx]));
   render(); afterCard(); toast("내일 다시 나옵니다");
 }
-/** 学習 중에 다른 탭에서 지운 단어가 큐에 남아 있을 수 있습니다.
-    그대로 그리면 viewCard() 가 번 화면을 내놓으므로 미리 검니다 */
+/** 학습 중에 다른 탭에서 지운 단어가 큐에 남아 있을 수 있습니다.
+    그대로 그리면 viewCard() 가 빈 화면을 내놓으므로 미리 걸러냅니다 */
 function pruneQueue(){
   if(!S || S.queue.every(id=>byId(id))) return;
   const kept=S.queue.filter(id=>byId(id));
@@ -4049,7 +4054,7 @@ function dictSave(i){
   const dup=D.cards.find(c=>c.word.toLowerCase()===f.word.toLowerCase());
   if(dup){
     if(dup.meaning===f.meaning){ toast("이미 담아둔 뜻입니다"); return; }
-    askYes("'"+f.word+"' 는 이미 있습니다",
+    askYes("'"+f.word+"' — 이미 있는 단어입니다",
       "지금 뜻 — "+dup.meaning+"\n새 뜻 — "+f.meaning+"\n\n바꿔도 복습 진도는 그대로 남고 내용만 바뀝니다.",
       "새 뜻으로 바꾸기").then(ok=>{
         if(!ok) return;
@@ -5277,17 +5282,31 @@ function parseRows(text){
      비율이 아니라 개수로 판단하고, 표가 아닌 줄은 설명으로 보고 버립니다.
      전엔 "살아 있는 줄 중 70% 이상" 이어서, 단어 두세 개짜리 짧은 표가
      앞뒤 설명 두 줄에 밀려 떨어지고, 줄 전체가 단어 한 칸으로 들어왔습니다 */
+  /* "1." "- " 같은 목록 기호 떼기. **마크다운 표 가지도 같이 씁니다** —
+     예전에는 아래 CSV 가지에만 있어서, 표 안에서 단어에 번호를 붙여 오면
+     `1. candid` 가 통째로 단어가 됐습니다 */
+  const unlist = r => { if(r[0]!==undefined)
+    r[0] = r[0].replace(/^\s*(?:\d+[.)]|[-*•·–—])\s+/, "").trim(); return r; };
+
   const pipe = lines.filter(l => /^\s*\|.*\|\s*$/.test(l));
   if(pipe.length >= 2)
     return pipe
       .filter(l => !/^\s*\|[\s:|-]+\|\s*$/.test(l))
-      .map(l => l.trim().replace(/^\|/, "").replace(/\|$/, "").split("|").map(c => c.trim()))
+      .map(l => unlist(l.trim().replace(/^\|/, "").replace(/\|$/, "").split("|").map(c => c.trim())))
       .filter(r => r.some(c => c));
 
   /* 구분자는 줄마다 세어 많은 쪽을 씁니다. 예문에 탭 하나가 섞였다고 전체를 TSV 로 읽으면
      "mitigate,완화하다,He" 가 통째로 한 단어가 됩니다 */
   const n = (s, ch) => s.split(ch).length - 1;
-  const delim = lines.reduce((a,l)=>a+n(l,"\t"),0) > lines.reduce((a,l)=>a+n(l,","),0) ? "\t" : ",";
+  /* **세로줄도 같이 셉니다.** `PROMPT_HEAD` 는 줄 앞뒤에도 세로줄을 넣으라고 하고
+     그런 줄은 위의 마크다운 가지가 먼저 집지만, **AI 가 바깥 세로줄을 빠뜨리는
+     일이 실제로 있습니다.** 그러면 `exploit|이용하다|They exploit workers, sadly.`
+     한 줄이 통째로 단어 한 칸이 되거나 예문의 쉼표에서 잘려 들어갑니다 —
+     세로줄로 바꾼 이유가 바로 그 밀림을 없애는 것이었는데 도로 생깁니다.
+     쉼표·탭보다 **많을 때만** 쓰므로 예문에 세로줄이 하나 섞이는 정도로는 안 바뀝니다 */
+  const cnt = ch => lines.reduce((a,l)=>a+n(l,ch),0);
+  const tabs=cnt("\t"), commas=cnt(","), pipes=cnt("|");
+  const delim = (pipes>tabs && pipes>commas) ? "|" : (tabs>commas ? "\t" : ",");
 
   t = lines.join("\n");
   const rows=[]; let f="", row=[], q=false;
@@ -5299,9 +5318,7 @@ function parseRows(text){
     else f+=ch; }
   if(f||row.length){ row.push(f); rows.push(row); }
 
-  /* "1." "- " 같은 목록 기호 떼기 */
-  rows.forEach(r => { if(r[0]!==undefined)
-    r[0] = r[0].replace(/^\s*(?:\d+[.)]|[-*•·–—])\s+/, "").trim(); });
+  rows.forEach(unlist);
 
   const kept = rows.filter(r => r.some(c => c.trim())).map(fixShift);
   /* 표처럼 생긴 입력에서는 칸이 하나뿐인 줄("아래는 CSV 입니다:")을 설명으로 보고 버립니다.
@@ -5891,7 +5908,7 @@ document.addEventListener("click", e=>{
        하나를 지우면 묘비가 둘 다 지웁니다. */
     const dup = D.cards.find(c=>c.word.toLowerCase()===w.toLowerCase() && c.id!==editing);
     if(dup){
-      askYes("'"+w+"' 는 이미 있습니다",
+      askYes("'"+w+"' — 이미 있는 단어입니다",
         (dup.pack?("'"+dup.pack+"' 팩에 "):"")+"뜻: "+(dup.meaning||"(없음)")
         +"\n\n같은 단어가 둘이 되면 다른 기기와 맞출 때 하나가 다른 하나를 덮습니다."
         +(editing?"":"\n또 같은 단어를 두 번 외우게 됩니다."),
@@ -5927,7 +5944,7 @@ document.addEventListener("click", e=>{
     /* 목록에서 한 번 눌리면 바로 사라지고 되돌릴 수 없었습니다. 묘비까지 남아 다른 기기에서도
        지워지므로 손이 미끄러지면 복구할 길이 없습니다. 그래서 한 번 묻습니다 */
     const gone=byId(t.dataset.id); if(!gone) return;
-    askYes("'"+gone.word+"' 을 지울까요?",
+    askYes("'"+gone.word+"' 지울까요?",
       "이 단어와 학습 기록이 사라집니다. 다른 기기에서도 지워지고 되돌릴 수 없습니다.\n\n"
       + "잠깐 쉬어가려는 것이라면 '복습에서 빼기' 를 쓰세요.", "삭제", true)
       .then(ok=>{ if(!ok) return;
@@ -6103,7 +6120,13 @@ document.addEventListener("click", e=>{
         /* 묘비를 남겨야 동기화로 되살아나지 않습니다 */
         const now=Date.now();
         D.cards.forEach(c=>{ D.del[(c.word||"").toLowerCase()]=now; });
+        /* **팩에도 묘비가 필요합니다.** 단어 묘비만 남기면 `mergeData()` 가
+           팩 목록을 합집합으로 묶으므로, 다음 동기화에 **단어는 하나도 없는데
+           이름만 남은 유령 팩**이 전부 돌아옵니다. 2026-12 실측으로 재현했습니다 —
+           단어 0개, 팩 2개 복귀. `tombPack()` 이 하위 경로까지 같이 적습니다 */
+        [...new Set([...allPacks(), ...(D.packs||[])])].forEach(tombPack);
         D.cards=[]; D.log={}; D.packs=[]; D.packMeta={}; importPreview=null; packPath=""; D.s.lastPack="";
+        D.s.soloPack=""; soloDays=[]; soloAll=false;
         D.s.pushSig="";
         save(); render(); toast("전부 지웠습니다"); });
     return;
