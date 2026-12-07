@@ -1,7 +1,7 @@
 | 단어 | 뜻 | 예문 | 함께쓰는표현 | 태그 | 팩 | 비슷한말 | 반대말 | 발음기호 |
 |---|---|---|---|---|---|---|---|---|
 | lethal | 치명적인 | The black mamba is one of the world's most lethal snakes. |  | Day14;형용사;별3 | 해커스 보카/Day 14 | deadly, dangerous, fatal, pernicious |  | [líːθəl] |
-| modest | 그리 크지(많지) 않은; 수수한 | The apartment Janet lives in is a modest one, but it satisfies her needs. | a modest personality (겸손한) | Day14;형용사;별3 | 해커스 보카/Day 14 | small, not large, limited / simple, humble, unpretentious |  | [mádist] |
+| modest | 그리 크지(많지) 않은; 수수한 / 겸손한 | The apartment Janet lives in is a modest one, but it satisfies her needs. | a modest personality (겸손한) | Day14;형용사;별3 | 해커스 보카/Day 14 | small, not large, limited / simple / humble, unpretentious |  | [mádist] |
 | component | 구성 요소 | Nitrogen is one of the major components of the air humans breathe. |  | Day14;명사;별3 | 해커스 보카/Day 14 | element, constituent, ingredient, part, factor |  | [kəmpóunənt] |
 | exploitation | (부당한) 이용, 착취 | The Keating-Owen Act of 1916 was an early attempt to address the exploitation of child labor. | v. exploit | Day14;명사;별3 | 해커스 보카/Day 14 | use, abuse, misuse |  | [èksplɔitéiʃən] |
 | relic | 유물, 나머지 | In the jungle, archaeologists uncovered pottery and other relics from an ancient civilization. |  | Day14;명사;별3 | 해커스 보카/Day 14 | remains, remnant, vestige |  | [rélik] |

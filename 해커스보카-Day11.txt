@@ -4,7 +4,7 @@
 | transform | 변형시키다, 바꾸다 | Generators transform physical energy into electrical energy. |  | Day11;동사;별3 | 해커스 보카/Day 11 | convert, change, alter |  | [trænsfɔ́ːrm] |
 | counterpart | (쌍을 이루는) 한 쪽; 동등한 것 | Medieval religious books often included beautiful illustrations as a counterpart to the written text. |  | Day11;명사;별3 | 해커스 보카/Day 11 | complement / equivalent |  | [káuntərpàːrt] |
 | nevertheless | 그럼에도 불구하고 | Beagles make excellent pets. Nevertheless, they can become unruly without proper training. |  | Day11;부사;별3 | 해커스 보카/Day 11 | in spite of that, however, still, yet, nonetheless |  | [nèvərðəlés] |
-| pronounced | 현저한 | The development of agricultural pesticides led to a pronounced increase in crop yields. | her pronounced confidence (단호한) | Day11;형용사;별3 | 해커스 보카/Day 11 | notable, striking, marked, significant, noticeable, distinct, strong, decided |  | [prənáunst] |
+| pronounced | 현저한 / 단호한 | The development of agricultural pesticides led to a pronounced increase in crop yields. | her pronounced confidence (단호한) | Day11;형용사;별3 | 해커스 보카/Day 11 | notable, striking, marked, significant, noticeable, distinct, strong / decided |  | [prənáunst] |
 | celebrated | 유명한 | General Sherman's march to the sea was probably the most celebrated military campaign in US history. |  | Day11;형용사;별3 | 해커스 보카/Day 11 | famous, renowned, well-known |  | [séləbrèitid] |
 | exceedingly | 대단히 | Prior to the 2008 economic crisis, real estate prices had become exceedingly expensive. |  | Day11;부사;별3 | 해커스 보카/Day 11 | highly, extremely, excessively, hugely |  | [iksíːdiŋli] |
 | chancy | 위험한 | Climbing Mt. Everest is chancy, as many people die on the mountain every year. |  | Day11;형용사;별3 | 해커스 보카/Day 11 | risky, perilous, dangerous |  | [tʃǽnsi] |
@@ -54,7 +54,7 @@
 | bias | 편견 | Some nutritionists have a strong bias against genetically modified food. |  | Day11;명사;별1 | 해커스 보카/Day 11 | prejudice |  | [báiəs] |
 | administer | 관리하다 / (약 등을) 주다, 투여하다 | An external consultant has been hired to administer the large governmental grant. |  | Day11;동사;별1 | 해커스 보카/Day 11 | manage, supervise, conduct / give, provide |  | [ædmínistər] |
 | groundless | 근거 없는 | Although Sarah knew her fear of the dark was groundless, she still used a nightlight. |  | Day11;형용사;별1 | 해커스 보카/Day 11 | unfounded, baseless |  | [gráundlis] |
-| arouse | 자극하다 | The strange sight in the distance aroused Watson's curiosity, so he moved closer to get a better look. | arouse Jane from sleep (깨우다) | Day11;동사;별1 | 해커스 보카/Day 11 | stimulate, provoke, incite, awake |  | [əráuz] |
+| arouse | 자극하다 / 잠에서 깨우다 | The strange sight in the distance aroused Watson's curiosity, so he moved closer to get a better look. | arouse Jane from sleep (깨우다) | Day11;동사;별1 | 해커스 보카/Day 11 | stimulate, provoke, incite / awake |  | [əráuz] |
 | occupy | (주의·마음을) 끌다 | Basic needs, such as food and shelter, occupied the minds of early humans. |  | Day11;동사;별1 | 해커스 보카/Day 11 | engross, engage, absorb |  | [ákjupài] |
 | virtual | 거의 ~과 다름없는, 사실상의 | A further reduction in the size of the Arctic ice cap is a virtual certainty. | adv. virtually | Day11;형용사;별1 | 해커스 보카/Day 11 | almost complete |  | [və́ːrtʃuəl] |
 | unexplored | 다루어지지 않은, 논의되지 않은 | The student wrote a paper on some of the unexplored aspects of social media. |  | Day11;형용사;별1 | 해커스 보카/Day 11 | uncovered |  | [ʌ̀niksplɔ́ːrd] |

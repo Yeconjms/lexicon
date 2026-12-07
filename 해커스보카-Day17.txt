@@ -25,7 +25,7 @@
 | persuasively | 설득력 있게 | In sales, the ability to talk persuasively to customers is essential. |  | Day17;부사;별2 | 해커스 보카/Day 17 | convincingly, compellingly |  | [pərswéisivli] |
 | miraculous | 기적적인, 놀라운 | The child's miraculous escape from the burning building was caught on camera. |  | Day17;형용사;별2 | 해커스 보카/Day 17 | amazing, astonishing, marvelous, unbelievable |  | [mirǽkjuləs] |
 | intangible | 무형의 | Particle physics is primarily concerned with intangible objects. |  | Day17;형용사;별2 | 해커스 보카/Day 17 | nonmaterial, impalpable, incorporeal |  | [intǽndʒəbl] |
-| secure | 확보하다 / 안전한 | The manager approved Foster's plan to secure necessary information. | secure the ship's anchor (고정시키다) | Day17;동사;형용사;별2 | 해커스 보카/Day 17 | obtain, get, acquire, procure / safe / fasten, chain |  | [sikjúər] |
+| secure | 확보하다 / 안전한 / 고정시키다 | The manager approved Foster's plan to secure necessary information. | secure the ship's anchor (고정시키다) | Day17;동사;형용사;별2 | 해커스 보카/Day 17 | obtain, get, acquire, procure / safe / fasten, chain |  | [sikjúər] |
 | subsist | 생존하다 | The shipwrecked sailors had to subsist on the few fish they could catch each day. | n. subsistence | Day17;동사;별2 | 해커스 보카/Day 17 | survive, endure, exist |  | [səbsíst] |
 | undoubtedly | 확실히 | Babe Ruth is undoubtedly one of the greatest baseball players of all time. |  | Day17;부사;별2 | 해커스 보카/Day 17 | certainly, definitely, without question |  | [ʌndáutidli] |
 | dispose of | ~을 처리하다 | Area residents can dispose of their Christmas trees by dropping them off at the city's recycling center. |  | Day17;숙어;별2 | 해커스 보카/Day 17 | get rid of |  |  |
@@ -35,14 +35,14 @@
 | commemorate | 기념하다 | To commemorate the victory, Napoleon awarded everyone in his army a medal. |  | Day17;동사;별2 | 해커스 보카/Day 17 | celebrate, memorialize |  | [kəmémərèit] |
 | imprecise | 부정확한 | Predicting earthquakes is an imprecise science because of the limited data available. |  | Day17;형용사;별2 | 해커스 보카/Day 17 | inexact, inaccurate |  | [ìmprisáis] |
 | state | 명시하다 | A passport states a traveler's name, birth date, and nationality. |  | Day17;동사;별2 | 해커스 보카/Day 17 | indicate, specify, express |  | [steit] |
-| anticipate | 예상하다 | Michelle did not prepare much for the exam, so she did not anticipate such an excellent result. | anticipate the film's release (고대하다) | Day17;동사;별2 | 해커스 보카/Day 17 | expect, foresee, predict, forecast, await, look forward to |  | [æntísəpèit] |
+| anticipate | 예상하다 / 고대하다, 기대하다 | Michelle did not prepare much for the exam, so she did not anticipate such an excellent result. | anticipate the film's release (고대하다) | Day17;동사;별2 | 해커스 보카/Day 17 | expect, foresee, predict, forecast / await, look forward to |  | [æntísəpèit] |
 | henceforth | 지금부터는 | The court ruled that the company is henceforth required to offer health insurance to its employees. |  | Day17;부사;별2 | 해커스 보카/Day 17 | from now on, hereafter |  | [hènsfɔ́ːrθ] |
 | transparent | 투명한, 명백한 | The conglomerate makes its financial records as transparent as possible. |  | Day17;형용사;별2 | 해커스 보카/Day 17 | clear, obvious, lucid, limpid |  | [trænspɛ́ərənt] |
 | prominence | 중요성 | The right to equal pay began gaining prominence in the US in 1942. | adj. prominent; adv. prominently | Day17;명사;별2 | 해커스 보카/Day 17 | importance, greatness |  | [prámənəns] |
 | incorporate | 통합하다 | Louise traced how Americans incorporate nature into their urban and suburban lives. |  | Day17;동사;별2 | 해커스 보카/Day 17 | include, combine, integrate |  | [inkɔ́ːrpərèit] |
 | meticulous | 꼼꼼한 | A meticulous doctor checks the patient's medical records for allergies before prescribing medicine. | adv. meticulously | Day17;형용사;별2 | 해커스 보카/Day 17 | careful, thorough, precise |  | [mətíkjuləs] |
 | dismantle | 분해하다 | Before they could transport the bed, the movers had to dismantle its huge wooden frame. |  | Day17;동사;별2 | 해커스 보카/Day 17 | take apart, disassemble, break down |  | [dismǽntl] |
-| lavish | 풍부한, 호화로운 | Under the Christmas tree were lavish gifts, which were donated by local charities, for all of the children. | lavish praise on the actors (아낌없이 주다) | Day17;형용사;별2 | 해커스 보카/Day 17 | rich, deluxe, luxurious, shower, heap |  | [lǽviʃ] |
+| lavish | 풍부한, 호화로운 / 아낌없이 주다 | Under the Christmas tree were lavish gifts, which were donated by local charities, for all of the children. | lavish praise on the actors (아낌없이 주다) | Day17;형용사;별2 | 해커스 보카/Day 17 | rich, deluxe, luxurious / shower, heap |  | [lǽviʃ] |
 | dynamic | 역동적인 / 원동력, 힘 | The Ugrós is a dynamic folk dance from Hungary that features jumping couples. |  | Day17;형용사;명사;별1 | 해커스 보카/Day 17 | active, energetic, vigorous, robust / energy, power, driving force |  | [dainǽmik] |
 | overlook | 간과하다 | Economists tend to overlook factors that cannot be easily quantified. |  | Day17;동사;별1 | 해커스 보카/Day 17 | miss, fail to notice |  | [òuvərlúk] |
 | dormant | 활동하지 않는, 휴면 중인 | In many horror movies, a monster lies dormant until roused by a careless human. |  | Day17;형용사;별1 | 해커스 보카/Day 17 | inactive, torpid |  | [dɔ́ːrmənt] |

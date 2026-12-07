@@ -16,7 +16,7 @@
 | pristine | 자연 그대로의, 오염되지 않은 | Industrial wastes from the factory polluted the once pristine river. |  | Day16;형용사;별3 | 해커스 보카/Day 16 | unspoiled, pure, untouched |  | [prístiːn] |
 | steadily | 끊임없이 | Lawn and garden chemical usage has been dropping steadily for the last two decades. |  | Day16;부사;별3 | 해커스 보카/Day 16 | consistently, continuously, constantly, at an unvarying rate |  | [stédili] |
 | hence | 따라서, 그러므로 | The eggs were fresh and hence the chef used them to prepare an omelet. |  | Day16;부사;별3 | 해커스 보카/Day 16 | therefore, consequently, thus |  | [hens] |
-| fabricate | 만들어 내다 | New nanotechnology tools are allowing engineers to fabricate very thin, two-dimensional materials. | fabricate the signature (날조하다) | Day16;동사;별3 | 해커스 보카/Day 16 | make, produce, build, forge, fake |  | [fǽbrikèit] |
+| fabricate | 만들어 내다 / 날조하다, 꾸며내다 | New nanotechnology tools are allowing engineers to fabricate very thin, two-dimensional materials. | fabricate the signature (날조하다) | Day16;동사;별3 | 해커스 보카/Day 16 | make, produce, build / forge, fake |  | [fǽbrikèit] |
 | meet | (문제·위기에) 대처하다 | President Lincoln had to meet the challenge of a national civil war. |  | Day16;동사;별2 | 해커스 보카/Day 16 | deal with, handle |  | [miːt] |
 | devour | 게걸스럽게 먹다 | The men were so hungry after work that they each devoured three platefuls of food. |  | Day16;동사;별2 | 해커스 보카/Day 16 | eat, consume, gulp, gobble |  | [diváuər] |
 | amiss | 잘못된 | Something went amiss during the flight, and the helicopter crashed into the sea. |  | Day16;형용사;별2 | 해커스 보카/Day 16 | wrong, erroneous, faulty |  | [əmís] |
@@ -29,7 +29,7 @@
 | lax | 태만한 | According to the article, the disaster at the nuclear power plant resulted from lax management. |  | Day16;형용사;별2 | 해커스 보카/Day 16 | careless, neglectful, negligent |  | [læks] |
 | pace | 속도 | The pace of the car slowed as road conditions worsened. |  | Day16;명사;별2 | 해커스 보카/Day 16 | speed, rate, tempo |  | [peis] |
 | inspect | 검사하다 | Customs officials inspect travelers' luggage for any banned items. |  | Day16;동사;별2 | 해커스 보카/Day 16 | examine, scan, check |  | [inspékt] |
-| keen | 예리한 | Samurai swords are well known for their durability and keen edge. | a class of keen learner (열렬한) | Day16;형용사;별2 | 해커스 보카/Day 16 | sharp, acute, eager, earnest |  | [kiːn] |
+| keen | 예리한 / 열렬한 | Samurai swords are well known for their durability and keen edge. | a class of keen learner (열렬한) | Day16;형용사;별2 | 해커스 보카/Day 16 | sharp, acute / eager, earnest |  | [kiːn] |
 | abandon | 버리다, 포기하다 | The passengers abandoned the Titanic approximately one hour after it collided with an iceberg. |  | Day16;동사;별2 | 해커스 보카/Day 16 | desert, give up, forsake, relinquish |  | [əbǽndən] |
 | prowess | 뛰어난 솜씨 | Lions are skilled predators that are famous for their hunting prowess. |  | Day16;명사;별2 | 해커스 보카/Day 16 | ability, competence, expertise |  | [práuis] |
 | anyone can see | 누가 봐도 알 수 있듯이 | The bridge was severely damaged, so anyone could see that it was unsafe. |  | Day16;숙어;별2 | 해커스 보카/Day 16 | it is clear, it is apparent |  |  |
@@ -54,5 +54,5 @@
 | standpoint | 관점, 견해 | From the coach's standpoint it looked like a touchdown, but the referee saw it differently. |  | Day16;명사;별1 | 해커스 보카/Day 16 | perspective, point of view |  | [stǽndpɔ̀int] |
 | cue | 신호 | The sound of the first whistle was a cue that the game was about to begin. |  | Day16;명사;별1 | 해커스 보카/Day 16 | signal, sign |  | [kjuː] |
 | trappings | 장식, 장신구 | While some Greek vases were created with designs, others were made without trappings. |  | Day16;명사;별1 | 해커스 보카/Day 16 | decoration, ornament, adornment |  | [trǽpiŋz] |
-| spawn | 야기하다 | The popularity of the first tablet spawned a large number of imitators. | deposit their spawn (알을 낳다) | Day16;동사;별1 | 해커스 보카/Day 16 | give rise to, create, produce, offspring |  | [spɔːn] |
+| spawn | 야기하다 / (물고기, 개구리 등의) 알 | The popularity of the first tablet spawned a large number of imitators. | deposit their spawn (알을 낳다) | Day16;동사;별1 | 해커스 보카/Day 16 | give rise to, create, produce / offspring |  | [spɔːn] |
 | outbreak | 급격한 증가, (질병 등의) 창궐 | The outbreak of violence in the war-torn region was covered by the media. |  | Day16;명사;별1 | 해커스 보카/Day 16 | sudden increase, upsurge |  | [áutbrèik] |

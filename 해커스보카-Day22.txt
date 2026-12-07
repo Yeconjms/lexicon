@@ -2,7 +2,7 @@
 |---|---|---|---|---|---|---|---|---|
 | skeptical | 의심 많은 | Skeptical observers were amazed when the man walked on a wire across the Grand Canyon. |  | Day22;형용사;별3 | 해커스 보카/Day 22 | doubting, incredulous, dubious, suspicious |  | [sképtikəl] |
 | optimal | 최적의, 최선의 | Early childhood is the optimal period for second language acquisition. |  | Day22;형용사;별3 | 해커스 보카/Day 22 | best, ideal, most satisfactory |  | [áptəməl] |
-| hint | 암시, 단서 | To sailors, a red sky in the morning is a hint that bad weather is approaching. | hint him what she wants (넌지시 알려주다) | Day22;명사;별3 | 해커스 보카/Day 22 | indication, implication, clue, suggest, insinuate |  | [hint] |
+| hint | 암시, 단서 / 넌지시 알려주다 | To sailors, a red sky in the morning is a hint that bad weather is approaching. | hint him what she wants (넌지시 알려주다) | Day22;명사;별3 | 해커스 보카/Day 22 | indication, implication, clue / suggest, insinuate |  | [hint] |
 | challenge | 문제, 난제 / 이의를 제기하다 | The main challenge that early goldminers faced in Alaska was the cold. |  | Day22;명사;동사;별3 | 해커스 보카/Day 22 | difficulty, problem / question, dispute |  | [tʃǽlindʒ] |
 | potentially | 어쩌면 | The student's plagiarism on her final paper could potentially lead to the university pressing criminal charges. | adj. potential | Day22;부사;별3 | 해커스 보카/Day 22 | possibly, perhaps, maybe |  | [pəténʃəli] |
 | compel | 강요하다 | Slave women were compelled to do arduous tasks all day long. |  | Day22;동사;별3 | 해커스 보카/Day 22 | force, oblige, require, coerce |  | [kəmpél] |
@@ -55,6 +55,6 @@
 | practical | 실용적인; 효과적인 | Setting a monthly budget is a practical way to reduce expenses and save money. |  | Day22;형용사;별1 | 해커스 보카/Day 22 | pragmatic, functional / effective |  | [prǽktikəl] |
 | revere | 존경하다, 숭배하다 | Ancient Egyptians revered cats and included them as an important part of religious worship. |  | Day22;동사;별1 | 해커스 보카/Day 22 | honor, admire, venerate, respect |  | [rivíər] |
 | unpromising | 가망이 없는 | The child had a successful life despite growing up in unpromising circumstances. |  | Day22;형용사;별1 | 해커스 보카/Day 22 | unfavorable |  | [ʌnpráməsiŋ] |
-| heed | 주의 | If Nancy had paid heed to the warning, she wouldn't have fallen off the platform. | heed the teacher (~에 주의를 기울이다) | Day22;명사;별1 | 해커스 보카/Day 22 | attention, notice, caution, pay attention to, listen to |  | [hiːd] |
+| heed | 주의 / ~에 주의를 기울이다 | If Nancy had paid heed to the warning, she wouldn't have fallen off the platform. | heed the teacher (~에 주의를 기울이다) | Day22;명사;별1 | 해커스 보카/Day 22 | attention, notice, caution / pay attention to, listen to |  | [hiːd] |
 | location | 장소, 지역 | Coffee plants grow only in locations with cool temperatures. | v. locate | Day22;명사;별1 | 해커스 보카/Day 22 | region, site, position, place |  | [loukéiʃən] |
 | opposing | 상반되는, 모순되는 | Leaders of democratic countries must deal with groups that have opposing interests. |  | Day22;형용사;별1 | 해커스 보카/Day 22 | conflicting |  | [əpóuziŋ] |

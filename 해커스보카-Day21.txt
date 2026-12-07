@@ -1,7 +1,7 @@
 | 단어 | 뜻 | 예문 | 함께쓰는표현 | 태그 | 팩 | 비슷한말 | 반대말 | 발음기호 |
 |---|---|---|---|---|---|---|---|---|
 | flourish | 번창하다 | Watercolor painting began to flourish in Britain around 1750. |  | Day21;동사;별3 | 해커스 보카/Day 21 | thrive, prosper, blossom, do well |  | [flə́ːriʃ] |
-| dissipate | (구름·안개 등을) 흩뜨리다, 흩어지다 | The wind dissipated the pollen over a distance of hundreds of meters. | dissipate the funds (낭비하다) | Day21;동사;별3 | 해커스 보카/Day 21 | disperse, scatter, squander, waste |  | [dísəpèit] |
+| dissipate | (구름·안개 등을) 흩뜨리다, 흩어지다 / 낭비하다 | The wind dissipated the pollen over a distance of hundreds of meters. | dissipate the funds (낭비하다) | Day21;동사;별3 | 해커스 보카/Day 21 | disperse, scatter / squander, waste |  | [dísəpèit] |
 | profound | 엄청난 / 깊은, 심오한 / 폭넓은 | Carson has a profound sense of responsibility for the zoo animals' welfare. | adv. profoundly | Day21;형용사;별3 | 해커스 보카/Day 21 | great, significant / deep, fundamental / far-reaching |  | [prəfáund] |
 | intriguing | 매우 흥미로운 | It is intriguing that the universe's largest black hole does not swallow nearby stars and planets. |  | Day21;형용사;별3 | 해커스 보카/Day 21 | interesting but not completely understood, fascinating |  | [intríːgiŋ] |
 | considerably | 상당히 | A considerably large number of deaths due to influenza were recorded in the 1920s. | adj. considerable | Day21;부사;별3 | 해커스 보카/Day 21 | significantly, appreciably, fairly |  | [kənsídərəbli] |
@@ -22,9 +22,9 @@
 | distinction | 차이 | Dickinson identifies an important distinction between rights and duties. | adj. distinct | Day21;명사;별2 | 해커스 보카/Day 21 | difference, divergence, contrast |  | [distíŋkʃən] |
 | constant | 변함없는, 일정한 | The first treadmills operated at constant speeds, but newer models have multiple speeds. | adv. constantly | Day21;형용사;별2 | 해커스 보카/Day 21 | unchangeable, steady, stationary |  | [kánstənt] |
 | appreciation | 이해 | Everyone's appreciation of modern art increased after the lecture. | v. appreciate | Day21;명사;별2 | 해커스 보카/Day 21 | understanding, comprehension |  | [əprìːʃiéiʃən] |
-| sophistication | (고도의) 지식 | Daniel's level of sophistication in technology surpasses those of other experts in the field. | the sophistication of modern fashion (세련됨) | Day21;명사;별2 | 해커스 보카/Day 21 | expertise, urbanity, refinement |  | [səfìstəkéiʃən] |
+| sophistication | (고도의) 지식 / 세련됨 | Daniel's level of sophistication in technology surpasses those of other experts in the field. | the sophistication of modern fashion (세련됨) | Day21;명사;별2 | 해커스 보카/Day 21 | expertise / urbanity, refinement |  | [səfìstəkéiʃən] |
 | pronouncement | 선언, 발표 | The press conference concluded with the mayor's pronouncement about his decision to step down from office. |  | Day21;명사;별2 | 해커스 보카/Day 21 | statement, declaration, proclamation |  | [prənáunsmənt] |
-| flag | 시들다, 줄다 | When interest in its product flagged, the company decided to change its marketing strategy. | flag the client's file (표시하다) | Day21;동사;별2 | 해커스 보카/Day 21 | lessen, weaken, fade, wither, mark, label |  | [flæg] |
+| flag | 시들다, 줄다 / (참조를 위해) 표시하다 | When interest in its product flagged, the company decided to change its marketing strategy. | flag the client's file (표시하다) | Day21;동사;별2 | 해커스 보카/Day 21 | lessen, weaken, fade, wither / mark, label |  | [flæg] |
 | ambivalent | 상반되는 감정을 가진 | Joe has ambivalent feelings about getting back into a relationship with his ex-girlfriend. |  | Day21;형용사;별2 | 해커스 보카/Day 21 | mixed, unsure, undecided |  | [æmbívələnt] |
 | term | 칭하다 | Claude Monet founded a new style of painting that was termed impressionism. | n. terminology | Day21;동사;별2 | 해커스 보카/Day 21 | call, name, designate, denominate |  | [təːrm] |
 | flawed | 결함이 있는 | Early scientists made inaccurate estimates of the Earth's age based on flawed data. |  | Day21;형용사;별2 | 해커스 보카/Day 21 | incorrect, defective, imperfect |  | [flɔːd] |
@@ -54,6 +54,6 @@
 | thrill | 흥분, 전율 | The thrill of bungee jumping is exciting for some people and terrifying for others. |  | Day21;명사;별1 | 해커스 보카/Day 21 | excitement, exhilaration, frisson |  | [θril] |
 | mutilate | 못쓰게 만들다 | The injury mutilated the soccer player's knee and forced him to retire from the sport. |  | Day21;동사;별1 | 해커스 보카/Day 21 | damage, injure, disable |  | [mjúːtəlèit] |
 | rigidly | 엄격하게 | Medieval philosophers rigidly adhered to Aristotle's teachings. | adj. rigid | Day21;부사;별1 | 해커스 보카/Day 21 | strictly, rigorously, severely |  | [rídʒidli] |
-| matter | 물질 / 사안 | Plants are only able to grow in soil that contains a sufficient amount of organic matter. | being on time matters (중요하다) | Day21;명사;별1 | 해커스 보카/Day 21 | substance, material, stuff / issue / be important |  | [mǽtər] |
+| matter | 물질 / 사안 / 중요하다 | Plants are only able to grow in soil that contains a sufficient amount of organic matter. | being on time matters (중요하다) | Day21;명사;별1 | 해커스 보카/Day 21 | substance, material, stuff / issue / be important |  | [mǽtər] |
 | contradicting | 서로 대립하는 | There are several contradicting theories about the formation of the moon. |  | Day21;형용사;별1 | 해커스 보카/Day 21 | opposing |  | [kàntrədíktiŋ] |
 | unwilling | 마지못해 하는, 꺼리는 | Many of the people involved in the experiment were unwilling participants. |  | Day21;형용사;별1 | 해커스 보카/Day 21 | reluctant |  | [ʌnwíliŋ] |

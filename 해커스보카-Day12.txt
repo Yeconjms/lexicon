@@ -8,7 +8,7 @@
 | link | 관계, 유대 / 관련짓다 | The politician severed all links with his party. |  | Day12;명사;동사;별3 | 해커스 보카/Day 12 | connection, bond, tie / connect, relate, associate |  | [liŋk] |
 | informally | 비공식적으로 | The city of Paris is informally known as "The City of Light." |  | Day12;부사;별3 | 해커스 보카/Day 12 | commonly, casually |  | [infɔ́ːrməli] |
 | sovereign | 군주 | Traditionally, the sovereign of Great Britain lives in Buckingham Palace. |  | Day12;명사;별3 | 해커스 보카/Day 12 | master, monarch, ruler |  | [sávərən] |
-| key | 중요한 / (악곡의) 조 | Ambassadors can perform a key role in negotiating a peace treaty between hostile countries. | the key to success (비결) | Day12;형용사;명사;별3 | 해커스 보카/Day 12 | important, central, essential / tone / secret, clue |  | [kiː] |
+| key | 중요한 / (악곡의) 조 / 비결 | Ambassadors can perform a key role in negotiating a peace treaty between hostile countries. | the key to success (비결) | Day12;형용사;명사;별3 | 해커스 보카/Day 12 | important, central, essential / tone / secret, clue |  | [kiː] |
 | eventually | 결국 | The US eventually recognized the Filipinos' desire for independence. | adj. eventual | Day12;부사;별3 | 해커스 보카/Day 12 | in the end, finally, ultimately, later, in due time |  | [ivéntʃuəli] |
 | persistent | 지속되는 | The persistent sound of crickets chirping kept Steve from getting a good night's sleep. | v. persist; n. persistence | Day12;형용사;별3 | 해커스 보카/Day 12 | continuous, enduring, long-lasting, constant |  | [pərsístənt] |
 | corroborate | 확증하다 | With DNA evidence, it is easier to corroborate a person's identity. |  | Day12;동사;별3 | 해커스 보카/Day 12 | confirm, verify, substantiate |  | [kərábərèit] |
@@ -16,7 +16,7 @@
 | further | 추가적인 | It was determined that the little girl would need further therapy to fully recover from the car accident. |  | Day12;형용사;별3 | 해커스 보카/Day 12 | additional, extra, supplementary |  | [fə́ːrðər] |
 | concentrate on | ~에 집중하다 | Meditation can help you concentrate on being in the present. |  | Day12;숙어;별3 | 해커스 보카/Day 12 | focus on, pay attention to |  |  |
 | moreover | 게다가 | Melanie had gotten thinner with age; moreover, her whole image had changed. |  | Day12;부사;별3 | 해커스 보카/Day 12 | additionally, in addition, as well, besides |  | [mɔːróuvər] |
-| execute | 수행하다 / (미술품 등을) 제작하다 | The cheerleading squad practiced for weeks until they could execute their routine without any mistakes. | execute the criminal (처형하다) | Day12;동사;별3 | 해커스 보카/Day 12 | perform, carry out, fulfill, implement / produce / put to death |  | [éksikjùːt] |
+| execute | 수행하다 / (미술품 등을) 제작하다 / 처형하다 | The cheerleading squad practiced for weeks until they could execute their routine without any mistakes. | execute the criminal (처형하다) | Day12;동사;별3 | 해커스 보카/Day 12 | perform, carry out, fulfill, implement / produce / put to death |  | [éksikjùːt] |
 | urbane | 세련된 | My brother looked quite urbane in his new tuxedo. |  | Day12;형용사;별2 | 해커스 보카/Day 12 | cultivated, sophisticated, polished, refined |  | [əːrbéin] |
 | boast | 자랑하다 / (자랑거리로서) 가지고 있다 | Muhammad Ali boasted that he was the greatest boxer to ever live. |  | Day12;동사;별2 | 해커스 보카/Day 12 | show off, brag, swagger, pride oneself on / proudly possess |  | [boust] |
 | envision | 마음속에 그리다, 상상하다 | Martin Luther King Jr. envisioned a world with no racial barriers. |  | Day12;동사;별2 | 해커스 보카/Day 12 | imagine, conceive, visualize |  | [invíʒən] |
@@ -25,7 +25,7 @@
 | irrevocable | 돌이킬 수 없는 | Tattoos are no longer irrevocable, though removing them is painful and costly. | adv. irrevocably | Day12;형용사;별2 | 해커스 보카/Day 12 | permanent, irreversible, unchangeable |  | [irévəkəbl] |
 | disintegration | 분해, 붕괴 | The disintegration of a country during civil war has devastating, long-term effects on the people. | v. disintegrate | Day12;명사;별2 | 해커스 보카/Day 12 | breaking apart, collapse |  | [disìntəgréiʃən] |
 | burgeoning | 급증하는 | A burgeoning deer population has been interfering with traffic by wandering onto the highways. |  | Day12;형용사;별2 | 해커스 보카/Day 12 | rapidly expanding, growing, escalating |  | [bə́ːrdʒəniŋ] |
-| terrestrial | 속세의 | The yogi believes that only when we get rid of our terrestrial desires are we truly free. | terrestrial animals (육지의) | Day12;형용사;별2 | 해커스 보카/Day 12 | earthly, worldly, land-based, onshore |  | [təréstriəl] |
+| terrestrial | 속세의 / 육지의 | The yogi believes that only when we get rid of our terrestrial desires are we truly free. | terrestrial animals (육지의) | Day12;형용사;별2 | 해커스 보카/Day 12 | earthly, worldly / land-based, onshore |  | [təréstriəl] |
 | adorn | 꾸미다 | Christine adorned herself in her finest jewelry for the party. |  | Day12;동사;별2 | 해커스 보카/Day 12 | decorate, beautify, ornament |  | [ədɔ́ːrn] |
 | revolution | 변혁, 개혁 | Louis Pasteur's germ theory of disease caused a revolution in medical thought. | v. revolutionize | Day12;명사;별2 | 해커스 보카/Day 12 | fundamental change, innovation |  | [rèvəlúːʃən] |
 | randomness | 무작위성 | Constellations offer a practical way to assign order to the randomness of stars. | adj. random | Day12;명사;별2 | 해커스 보카/Day 12 | lack of pattern |  | [rǽndəmnis] |

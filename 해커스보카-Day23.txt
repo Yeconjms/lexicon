@@ -21,13 +21,13 @@
 | haul | 끌고 가다, 끌다 | The movers had to haul the heavy couch two blocks down the street to get it into their truck. |  | Day23;동사;별2 | 해커스 보카/Day 23 | draw, pull, drag, heave |  | [hɔːl] |
 | approximation | 근접성, 가까움 | Flagstaff, Arizona attracts many tourists due to its approximation to the Grand Canyon. | adj. approximate; adv. approximately | Day23;명사;별2 | 해커스 보카/Day 23 | nearness, closeness, proximity |  | [əpràksəméiʃən] |
 | found wanting | 부족하다고 여겨지는 | Most of Sigmund Freud's theories have been found wanting by modern psychologists. |  | Day23;숙어;별2 | 해커스 보카/Day 23 | judged inadequate |  |  |
-| classic | 전형적인, 대표적인 | Queen is a classic example of a British rock band from the 1970s. | Yeat's classic work (최고의) | Day23;형용사;별2 | 해커스 보카/Day 23 | typical, exemplary, model, best, finest |  | [klǽsik] |
+| classic | 전형적인, 대표적인 / 최고의 | Queen is a classic example of a British rock band from the 1970s. | Yeat's classic work (최고의) | Day23;형용사;별2 | 해커스 보카/Day 23 | typical, exemplary, model / best, finest |  | [klǽsik] |
 | grossly | 지나치게 | The investors were shocked to discover that the company's expected profits were grossly overestimated. |  | Day23;부사;별2 | 해커스 보카/Day 23 | excessively |  | [gróusli] |
 | vivid | 선명한 / 생생한 | The Pop Art movement featured the use of vivid colors and meaningful cultural themes. |  | Day23;형용사;별2 | 해커스 보카/Day 23 | bright, brilliant / graphic, lifelike |  | [vívid] |
 | artificial | 인조의, 인공의 | Christine's room was decorated with artificial flowers. |  | Day23;형용사;별2 | 해커스 보카/Day 23 | synthetic, man-made |  | [àːrtəfíʃəl] |
 | transplant | 이동시키다 | Migrant workers who have been transplanted to unfamiliar countries often face great hardships. |  | Day23;동사;별2 | 해커스 보카/Day 23 | place in another context, remove, relocate |  | [trænsplǽnt] |
 | camouflage | 위장하다, 감추다 | Octopuses can change their skin color to camouflage themselves. |  | Day23;동사;별2 | 해커스 보카/Day 23 | hide, disguise, conceal |  | [kǽməflàːʒ] |
-| implement | 도구, 기구 | The dentist's implements were arranged neatly on a tray near the patient. | implement a new policy (시행하다) | Day23;명사;별2 | 해커스 보카/Day 23 | tool, instrument, appliance, execute, enforce |  | [ímpləmənt] |
+| implement | 도구, 기구 / 시행하다 | The dentist's implements were arranged neatly on a tray near the patient. | implement a new policy (시행하다) | Day23;명사;별2 | 해커스 보카/Day 23 | tool, instrument, appliance / execute, enforce |  | [ímpləmənt] |
 | excavate | 파내다, 발굴하다 | In search of ancient ruins, an archaeology team excavated possible sites on the island of Patras. |  | Day23;동사;별2 | 해커스 보카/Day 23 | dig out, dig up, unearth, disinter |  | [ékskəvèit] |
 | disgust | 혐오감, 불쾌감 | Although bullfighting is a cultural tradition of Spain, animal rights activists regard the sport with disgust. |  | Day23;명사;별2 | 해커스 보카/Day 23 | distaste, nausea, aversion |  | [disgʌ́st] |
 | secluded | 외딴 | Tired of crowds, Janice chose to stay on a secluded beach. |  | Day23;형용사;별2 | 해커스 보카/Day 23 | remote, hidden, isolated, solitary |  | [siklúːdid] |
@@ -45,12 +45,12 @@
 | heyday | 전성기 | During their heyday, rollerblades were the most popular form of outdoor recreation for kids and teens. |  | Day23;명사;별1 | 해커스 보카/Day 23 | high point, golden age, prime, florescence |  | [héidèi] |
 | proficient | 능숙한 | Few North Americans are proficient in more than one language. |  | Day23;형용사;별1 | 해커스 보카/Day 23 | skilled, skillful, expert, adept |  | [prəfíʃənt] |
 | amply | 풍부하게 | The restaurant's storage room was amply stocked with food items from other countries. |  | Day23;부사;별1 | 해커스 보카/Day 23 | generously, bountifully, lavishly |  | [ǽmpli] |
-| desolate | 황량한 | Desolate settlements known as ghost towns are common in the American Midwest. | a desolate feeling (외로운) | Day23;형용사;별1 | 해커스 보카/Day 23 | deserted, bleak, dreary, lonely, solitary |  | [désələt] |
+| desolate | 황량한 / 외로운 | Desolate settlements known as ghost towns are common in the American Midwest. | a desolate feeling (외로운) | Day23;형용사;별1 | 해커스 보카/Day 23 | deserted, bleak, dreary / lonely, solitary |  | [désələt] |
 | more subtle | 더 포착하기 어려운 | The political messages in Orozco's art were obvious, but they were more subtle in Rivera's. |  | Day23;숙어;별1 | 해커스 보카/Day 23 | less noticeable |  |  |
 | disrupt | 방해하다 | The constant chatter from the back of the classroom disrupted Professor Gumpert's lecture. |  | Day23;동사;별1 | 해커스 보카/Day 23 | interfere with, interrupt, upset |  | [disrʌ́pt] |
 | forerunner | 선조, 선구자 | Invented in Germany in the nineteenth century, the "dandy horse" was a forerunner of the modern bicycle. |  | Day23;명사;별1 | 해커스 보카/Day 23 | predecessor, antecedent |  | [fɔ́ːrrʌ̀nər] |
 | immediate | 즉각적인 / 인접한 | Rubbing menthol balm onto muscles can provide immediate pain relief. |  | Day23;형용사;별1 | 해커스 보카/Day 23 | instant, prompt, on-the-spot / nearest, neighboring, adjacent |  | [imíːdiət] |
 | wield | (권력·무기 등을) 휘두르다, 행사하다 | A good leader wields his or her power only when necessary. |  | Day23;동사;별1 | 해커스 보카/Day 23 | exercise, use, handle |  | [wiːld] |
-| crush | (희망·사기를) 꺾다 | The news that the proposal to build a new subway station had been rejected crushed residents of the neighborhood. | a machine that crushes rocks (눌러 부수다) | Day23;동사;별1 | 해커스 보카/Day 23 | discourage, deflate, squash, crumble |  | [krʌʃ] |
+| crush | (희망·사기를) 꺾다 / 눌러 부수다 | The news that the proposal to build a new subway station had been rejected crushed residents of the neighborhood. | a machine that crushes rocks (눌러 부수다) | Day23;동사;별1 | 해커스 보카/Day 23 | discourage, deflate / squash, crumble |  | [krʌʃ] |
 | manner | 방법, 방식 | Sociologists study human social behavior in a systematic manner. |  | Day23;명사;별1 | 해커스 보카/Day 23 | way, fashion, mode |  | [mǽnər] |
 | uneasy | 불안한, 불안정한 | The Chilean people were uneasy when General Pinochet took power following a bloody coup. |  | Day23;형용사;별1 | 해커스 보카/Day 23 | apprehensive, unstable, disturbed, ill at ease |  | [ʌníːzi] |

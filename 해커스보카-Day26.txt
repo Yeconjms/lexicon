@@ -6,7 +6,7 @@
 | cite | 언급하다 | Lawyers cite previous court decisions in their legal documents. |  | Day26;동사;별3 | 해커스 보카/Day 26 | refer to, mention, allude to |  | [sait] |
 | commonly | 보통, 일반적으로 | The earliest dramas of ancient Greece were commonly performed during religious festivals. |  | Day26;부사;별3 | 해커스 보카/Day 26 | generally, often, normally, usually |  | [kámənli] |
 | locate | (위치 등을) 찾아내다, 발견하다 / (장소·위치에) 두다 | Scientists have located a new planet in a distant solar system. | n. location | Day26;동사;별3 | 해커스 보카/Day 26 | find, detect, discover / position, situate, place |  | [lóukeit] |
-| impose | 강요하다 | Karen, as usual, imposed her will upon the rest of the group, and they all ended up at the museum. | impose fees for a service (부과하다) | Day26;동사;별3 | 해커스 보카/Day 26 | force, pressure, enforce, charge, fine |  | [impóuz] |
+| impose | 강요하다 / 부과하다 | Karen, as usual, imposed her will upon the rest of the group, and they all ended up at the museum. | impose fees for a service (부과하다) | Day26;동사;별3 | 해커스 보카/Day 26 | force, pressure, enforce / charge, fine |  | [impóuz] |
 | prerequisite | 필요 조건 | Basic Mathematics is a prerequisite for the calculus class. |  | Day26;명사;별3 | 해커스 보카/Day 26 | requirement, necessary condition, precondition |  | [priːrékwəzit] |
 | immunity | 면제 | Although diplomats enjoy immunity from legal prosecution in foreign countries, they can be expelled. |  | Day26;명사;별3 | 해커스 보카/Day 26 | exemption, impunity |  | [imjúːnəti] |
 | proper | 적절한 | Teenagers are often malnourished because they fail to eat a proper diet. |  | Day26;형용사;별3 | 해커스 보카/Day 26 | suitable, appropriate, apposite |  | [prápər] |
@@ -18,7 +18,7 @@
 | ongoing | 계속 진행 중인 | The recovery after the hurricane is still ongoing. |  | Day26;형용사;별3 | 해커스 보카/Day 26 | continued, constant, persistent |  | [ɔ́ːngòuiŋ] |
 | primary | 기본적인 | All matter is composed of primary particles, such as quarks. |  | Day26;형용사;별3 | 해커스 보카/Day 26 | fundamental, elementary, basic |  | [práimèri] |
 | interval | (시간·공간의) 간격; 기간 | Drivers of automobiles must maintain a minimum interval of one meter between their vehicles and bikers. |  | Day26;명사;별2 | 해커스 보카/Day 26 | space, distance / period |  | [íntərvəl] |
-| spark | 유발하다 | The government council proposed tax reforms in order to spark activity in the stagnant economy. | a spark of hope (약간) | Day26;동사;별2 | 해커스 보카/Day 26 | bring about, trigger, provoke, hint |  | [spaːrk] |
+| spark | 유발하다 / 약간, 조금 | The government council proposed tax reforms in order to spark activity in the stagnant economy. | a spark of hope (약간) | Day26;동사;별2 | 해커스 보카/Day 26 | bring about, trigger, provoke / hint |  | [spaːrk] |
 | tenacity | 완고함, 고집 | Some residents refused to abandon their homes before the storm, and their tenacity put them in danger. |  | Day26;명사;별2 | 해커스 보카/Day 26 | stubbornness, determination, firmness |  | [tənǽsəti] |
 | distinctive | 특유의, 특색 있는 | Maya's large blue eyes are her most distinctive facial feature. | n. distinction | Day26;형용사;별2 | 해커스 보카/Day 26 | characteristic, peculiar |  | [distíŋktiv] |
 | collaborative | 공동의, 협력적인 | A collaborative effort involving many scientists was required to produce the first atomic bomb. | v. collaborate | Day26;형용사;별2 | 해커스 보카/Day 26 | cooperative, concerted, joint |  | [kəlǽbərèitiv] |

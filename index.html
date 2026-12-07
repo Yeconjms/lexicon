@@ -5546,7 +5546,7 @@ const BOOK = { pack:"해커스 보카", max:30,
          정작 많은 쪽 — 교재가 오기 전부터 사용자 팩에 있던 단어 — 을 그대로
          두었다. 실제 기기에서 30일 전부가 5~14개씩 모자랐다. 이제 바깥에
          있던 것도 되돌린다 */
-  rev:5,
+  rev:6,
   file:n=>"해커스보카-Day"+String(n).padStart(2,"0")+".txt" };
 let bookBusy=false;
 
@@ -5670,12 +5670,29 @@ function fillCard(cur, inc){
   ["meaning","example","collocation","syn","ant","ipa"].forEach(k=>{
     const a=String(cur[k]||"").trim(), b=String(inc[k]||"").trim();
     if(!a && b){ cur[k]=inc[k]; hit=true; return; }
+    /* **비슷한 말이 줄어드는 경우도 갱신합니다 — 단, 뺀 것이 구문 칸에 적혀 있을 때만.**
+       `mortality` 의 `lethal, fatal` 은 파생어 `mortal` 의 유의어였는데 추출이
+       표제어 쪽에 몰아 넣어서, 뜻 `사망` 아래에 붙어 틀린 짝으로 보였습니다.
+       교재 쪽이 그것을 구문 칸(`adj. mortal (치명적인) = lethal, fatal`)으로
+       옮겼으므로 화면에서 사라지지 않습니다. **뺀 글자가 들어온 구문 칸에
+       그대로 있을 때만** 덮어쓰므로, 사용자가 뒤에 덧붙인 유의어가 있으면
+       꼬리가 달라져 그대로 남습니다. 다른 칸에는 이 규칙을 쓰지 마십시오 */
+    if(k==="syn" && a && b && a.length>b.length && a.slice(0,b.length)===b){
+      const tail=a.slice(b.length).replace(/^[\s,/]+/, "").trim();
+      const col=String(inc.collocation||"").replace(/ \/ /g, ", ");
+      if(tail && col.indexOf(tail)>=0){ cur[k]=inc[k]; hit=true; return; }
+    }
     /* **구분자만 달라진 경우에는 갱신합니다.** 교재 파일에서 유의어를 뜻별로
        `/` 로 나눴는데, 이미 다 받은 사람은 빈 칸이 아니라서 옛 글자가 그대로
        남았습니다. `/` 를 도로 `,` 로 되돌려 같으면 **글자가 하나도 안 바뀐
        것**이므로 덮어써도 사용자가 고친 내용을 잃지 않습니다.
-       반대 방향(`/` 가 사라지는 쪽)은 하지 않습니다 */
-    if(a && b && b!==a && b.indexOf(" / ")>=0 && b.replace(/ \/ /g, ", ")===a){
+       **양쪽을 다 되돌려 견줍니다.** 한쪽만 되돌리면 이미 `/` 가 하나 있던 줄에
+       둘째 경계가 생겼을 때(`hole / stare, gaze, ponder` → `hole / stare, gaze / ponder`)
+       견주기가 빗나가 갱신되지 않습니다. 실측으로 세 줄이 그래서 빠졌습니다.
+       단 **경계가 늘어날 때만** 합니다 — 줄어드는 쪽을 허용하면 사용자가 손으로
+       나눠 둔 뜻별 묶음을 교재가 도로 합쳐 버립니다 */
+    const sa=(a.match(/ \/ /g)||[]).length, sb=(b.match(/ \/ /g)||[]).length;
+    if(a && b && b!==a && sb>sa && b.replace(/ \/ /g, ", ")===a.replace(/ \/ /g, ", ")){
       cur[k]=inc[k]; hit=true; return; }
     /* **뒤에 덧붙기만 한 경우도 갱신합니다.** `adj. bulky` → `adj. bulky (부피가 큰)` 처럼
        교재 쪽에 설명이 붙었을 때입니다. 지금 값이 그대로 앞에 남아 있으므로

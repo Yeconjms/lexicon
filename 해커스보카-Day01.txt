@@ -26,7 +26,7 @@
 | pervasive | 퍼지는, 만연하는 | It is often argued that the pervasive influence of television on today's youth is harming society. |  | Day01;형용사;별2 | 해커스 보카/Day 01 | widespread, prevalent |  | [pərvéisiv] |
 | strenuous | 격렬한, 힘든 | Gina's muscles were very sore after her strenuous workout at the gym. |  | Day01;형용사;별2 | 해커스 보카/Day 01 | intense, arduous, laborious |  | [strénjuəs] |
 | sleek | 매끄러운 | Octopuses usually have sleek skin, but it can become rough or bumpy when frightened. |  | Day01;형용사;별2 | 해커스 보카/Day 01 | smooth, silky |  | [sliːk] |
-| invoke | 빌다, 기원하다 | The Aztecs sometimes invoked their gods to bring a good harvest. |  | Day01;동사;별2 | 해커스 보카/Day 01 | call upon, pray to, conjure, apply, implement |  | [invóuk] |
+| invoke | 빌다, 기원하다 / (규칙 등을) 적용하다 | The Aztecs sometimes invoked their gods to bring a good harvest. |  | Day01;동사;별2 | 해커스 보카/Day 01 | call upon, pray to, conjure / apply, implement |  | [invóuk] |
 | impressive | 인상적인, 대단한 | This fourth of July, the city of Boston gave an impressive fireworks show that lasted almost four hours. | n. impression | Day01;형용사;별2 | 해커스 보카/Day 01 | striking, remarkable |  | [imprésiv] |
 | conjunction | 결합 | The abundant sea life near South Africa is due to the conjunction of two major ocean currents. |  | Day01;명사;별2 | 해커스 보카/Day 01 | combination, union |  | [kəndʒʌ́ŋkʃən] |
 | astoundingly | 몹시 놀랍게도 | The fall colors in the mountains are astoundingly beautiful. | adj. astounding | Day01;부사;별2 | 해커스 보카/Day 01 | incredibly, surprisingly, shockingly, astonishingly |  | [əstáundiŋli] |
@@ -37,7 +37,7 @@
 | sedentary | 주로 앉아 있는; 정착성의 | Rosa's obesity is partly due to her sedentary occupation. |  | Day01;형용사;별2 | 해커스 보카/Day 01 | stationary / settled |  | [sédntèri] |
 | eliminate | 없애다, 제거하다 | The government eliminated funds for day care centers. |  | Day01;동사;별2 | 해커스 보카/Day 01 | get rid of, remove, discard |  | [ilímənèit] |
 | perfect | 개선하다, 완벽하게 하다 | Before moving to China, Greg wants to perfect his Chinese skills. |  | Day01;동사;별2 | 해커스 보카/Day 01 | refine, improve, develop |  | [pərfékt] |
-| genuine | 진짜의 | Janet always keeps a genuine copy of the business contract in her files. |  | Day01;형용사;별2 | 해커스 보카/Day 01 | true, real, authentic, sincere, earnest |  | [dʒénjuin] |
+| genuine | 진짜의 / 성실한 | Janet always keeps a genuine copy of the business contract in her files. |  | Day01;형용사;별2 | 해커스 보카/Day 01 | true, real, authentic / sincere, earnest |  | [dʒénjuin] |
 | dominant | 우세한, 주요한 | The dominant theory in healthcare is that obesity is caused by lifestyle choices. |  | Day01;형용사;별2 | 해커스 보카/Day 01 | prevailing, prominent, supreme, chief, ruling |  | [dámənənt] |
 | unrivaled | 비할 데 없는 | The skill of Renaissance painters is unrivaled even today. |  | Day01;형용사;별2 | 해커스 보카/Day 01 | unequaled, unparalleled, matchless, peerless |  | [ʌnráivəld] |
 | paradox | 모순된 말 | Despite being a paradox, the saying "one must be cruel to be kind" is true in many situations. | adj. paradoxical; adv. paradoxically | Day01;명사;별2 | 해커스 보카/Day 01 | contradiction, absurdity |  | [pǽrədàks] |
@@ -51,7 +51,7 @@
 | superficially | 표면적으로 | The team-building workshop was superficially a success, but in reality, the office workers still had low morale. | adj. superficial | Day01;부사;별1 | 해커스 보카/Day 01 | apparently, not deeply, externally, on the surface |  | [sùːpərfíʃəli] |
 | stunted | 발달이 저해된, 성장을 멈춘 | The stunted trees had grown to barely three feet high. |  | Day01;형용사;별1 | 해커스 보카/Day 01 | underdeveloped, hindered, hampered |  | [stʌ́ntid] |
 | malleable | 두들겨 펼 수 있는 | When heated to high temperatures, iron and steel become malleable. |  | Day01;형용사;별1 | 해커스 보카/Day 01 | flexible |  | [mǽliəbl] |
-| mean | 의미하다, 나타내다 / 평균 | Harold's remark meant that he would retire from his position at the agency soon. | mean behavior (비열한) | Day01;동사;명사;별1 | 해커스 보카/Day 01 | signify, express, indicate / average / contemptible, despicable |  | [miːn] |
+| mean | 의미하다, 나타내다 / 평균 / 비열한 | Harold's remark meant that he would retire from his position at the agency soon. | mean behavior (비열한) | Day01;동사;명사;별1 | 해커스 보카/Day 01 | signify, express, indicate / average / contemptible, despicable |  | [miːn] |
 | exclude | 차단하다, 배제하다 | It's possible to set up the online forum to allow some people to join and to exclude others. | adj. exclusive; adv. exclusively | Day01;동사;별1 | 해커스 보카/Day 01 | keep out, leave out |  | [iksklúːd] |
 | mature | 성숙해지다 | As people mature, their personalities and interests often change. |  | Day01;동사;별1 | 해커스 보카/Day 01 | get older, grow up, age |  | [mətʃúər] |
 | pillar | 기둥 | Classical Roman architecture featured several outdoor pillars surrounding a building. |  | Day01;명사;별1 | 해커스 보카/Day 01 | column, post |  | [pílər] |

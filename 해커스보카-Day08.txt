@@ -8,7 +8,7 @@
 | crucial | 결정적인, 중대한 | Public opinion was the crucial factor in entering the war. | adv. crucially | Day08;형용사;별3 | 해커스 보카/Day 08 | decisive, important, essential, vital, acute |  | [krúːʃəl] |
 | intricate | 복잡한 | The exterior walls of the Aztec temple are covered with intricate designs. |  | Day08;형용사;별3 | 해커스 보카/Day 08 | complex, complicated, elaborate, tangled |  | [íntrikət] |
 | palatial | 웅장한, 대궐 같은 | Many tourists visit Beverly Hills to see the palatial homes of celebrities. |  | Day08;형용사;별3 | 해커스 보카/Day 08 | magnificent, grand, majestic, splendid |  | [pəléiʃəl] |
-| potent | (영향 등이) 강력한 | Scorpions have a stinger at the end of their tail, and it is a very potent weapon. | n. potency (효능) = efficacy | Day08;형용사;별3 | 해커스 보카/Day 08 | powerful, strong, influential, efficacy |  | [póutnt] |
+| potent | (영향 등이) 강력한 | Scorpions have a stinger at the end of their tail, and it is a very potent weapon. | n. potency (효능) = efficacy | Day08;형용사;별3 | 해커스 보카/Day 08 | powerful, strong, influential |  | [póutnt] |
 | extract | 끌어내다, 뽑아내다 | Slaves were put to work on plantations to extract maximum harvests from the cotton fields. |  | Day08;동사;별3 | 해커스 보카/Day 08 | draw, derive, remove |  | [ikstrǽkt] |
 | course through | ~속을 흐르다 | The Amazon River courses through the Brazilian rainforest. |  | Day08;숙어;별3 | 해커스 보카/Day 08 | run through |  |  |
 | criterion | 기준 | Criteria for graduate school admissions vary greatly depending on the university. | 복수형 criteria | Day08;명사;별3 | 해커스 보카/Day 08 | standard, measure, norm |  | [kraitíəriən] |
@@ -41,13 +41,13 @@
 | inflation | 팽창 | According to the theory, the universe began a rapid inflation following the Big Bang. | v. inflate | Day08;명사;별2 | 해커스 보카/Day 08 | expansion, swelling, enlargement |  | [infléiʃən] |
 | routine | 틀에 박힌, 평범한 | Successful applicants avoid giving routine answers in interviews. | adv. routinely | Day08;형용사;별2 | 해커스 보카/Day 08 | ordinary, normal, conventional |  | [ruːtíːn] |
 | accessible | 접근할 수 있는; 얻을 수 있는 | Eagles nest high on cliffs that are accessible by few predators. |  | Day08;형용사;별2 | 해커스 보카/Day 08 | reachable, able to be reached / obtainable |  | [æksésəbl] |
-| constituent | 구성 요소의 | Carl Linnaeus conducted a great deal of research on the constituent parts of the human body. | v. constitute; n. constitution | Day08;형용사;별2 | 해커스 보카/Day 08 | component, elemental, voter, elector |  | [kənstítʃuənt] |
+| constituent | 구성 요소의 / 유권자 | Carl Linnaeus conducted a great deal of research on the constituent parts of the human body. | v. constitute; n. constitution | Day08;형용사;별2 | 해커스 보카/Day 08 | component, elemental / voter, elector |  | [kənstítʃuənt] |
 | insolent | 무례한 | The waiter's insolent attitude offended the customers in the restaurant. |  | Day08;형용사;별1 | 해커스 보카/Day 08 | impertinent, impudent, rude |  | [ínsələnt] |
 | to be sure | 틀림없이 | To be sure, Shakespeare's contributions to the English language cannot be discounted. |  | Day08;숙어;별1 | 해커스 보카/Day 08 | certainly, definitely, surely |  |  |
 | broadly | 대체로 | Broadly speaking, Alfred Hitchcock's films are suspenseful. |  | Day08;부사;별1 | 해커스 보카/Day 08 | generally, mostly |  | [brɔ́ːdli] |
 | echo | 울리다, 반향하다 / 흉내 내다 | The sound of Mozart's music echoed off the walls of the concert hall. |  | Day08;동사;별1 | 해커스 보카/Day 08 | reflect, resound, resonate / imitate, repeat, reiterate |  | [ékou] |
 | shoddy | 질이 떨어지는 | The car repair shop had a reputation for doing shoddy work. |  | Day08;형용사;별1 | 해커스 보카/Day 08 | inferior, poor |  | [ʃádi] |
-| gear | 맞게 조정하다 | The teacher geared her lessons to the individual abilities of each class. | climbing gear (장비) | Day08;동사;별1 | 해커스 보카/Day 08 | adjust, adapt, change, equipment, tool |  | [giər] |
+| gear | 맞게 조정하다 / (특정 목적을 위한) 장비 | The teacher geared her lessons to the individual abilities of each class. | climbing gear (장비) | Day08;동사;별1 | 해커스 보카/Day 08 | adjust, adapt, change / equipment, tool |  | [giər] |
 | absorb | 흡수하다 | Alcohol that is stored in barrels absorbs the wood's scent, giving it a unique flavor. |  | Day08;동사;별1 | 해커스 보카/Day 08 | take in, imbibe, soak up |  | [æbsɔ́ːrb] |
 | whereby | (그것에 의하여) ~하는 | Plants engage in a process called photosynthesis whereby they produce sugars and starches. |  | Day08;접속사;별1 | 해커스 보카/Day 08 | through which, by which |  | [hwɛ̀ərbái] |
 | assemble | 모으다 | The family was assembled in the big, white dining room. |  | Day08;동사;별1 | 해커스 보카/Day 08 | gather together, bring together, collect |  | [əsémbl] |

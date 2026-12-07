@@ -4,7 +4,7 @@
 | prestige | 명성, 위신 | Being enrolled at a top university gives a student prestige. |  | Day20;명사;별3 | 해커스 보카/Day 20 | high regard, status |  | [prestíːʒ] |
 | radically | 철저하게; 근본적으로 | Developments in computer technology led to radically different methods of communication. | adj. radical | Day20;부사;별3 | 해커스 보카/Day 20 | extremely, completely / essentially |  | [rǽdikəli] |
 | exhibit | 보이다, 나타내다 | The dancer exhibited grace and dignity despite her foot injury. |  | Day20;동사;별3 | 해커스 보카/Day 20 | show, display, present, demonstrate, set forth |  | [igzíbit] |
-| deposit | 놓다, 두다 | Express mail must be deposited in the pickup box by noon for next-day delivery. | a deposit of silt (침전물) | Day20;동사;별3 | 해커스 보카/Day 20 | lay, place, lay down, set down, leave behind, accumulation, sediment |  | [dipázit] |
+| deposit | 놓다, 두다 / 침전물 | Express mail must be deposited in the pickup box by noon for next-day delivery. | a deposit of silt (침전물) | Day20;동사;별3 | 해커스 보카/Day 20 | lay, place, lay down, set down, leave behind / accumulation, sediment |  | [dipázit] |
 | shatter | 산산이 부수다 | A tornado shattered the windows of nearby houses last night. |  | Day20;동사;별3 | 해커스 보카/Day 20 | break, destroy, smash |  | [ʃǽtər] |
 | barren | 척박한, 불모의 | The barren soil of the Rocky Mountains provides few nutrients to the grass. |  | Day20;형용사;별3 | 해커스 보카/Day 20 | infertile, sterile, lifeless, unable to sustain life |  | [bǽrən] |
 | consent | 동의하다 | Not all Native American tribes consented to having their land taken away by the government. | n. consensus | Day20;동사;별3 | 해커스 보카/Day 20 | agree, assent |  | [kənsént] |
@@ -53,5 +53,5 @@
 | interrupt | 중단시키다 | Frequent technical problems with the computer equipment interrupted the flow of Charlie's presentation. |  | Day20;동사;별1 | 해커스 보카/Day 20 | break off |  | [ìntərʌ́pt] |
 | conform | 따르다 | Many companies expect their employees to conform to a strict dress code. |  | Day20;동사;별1 | 해커스 보카/Day 20 | comply, obey, follow |  | [kənfɔ́ːrm] |
 | combine | 결합시키다 | The artist combined rich colors and interesting patterns in his work. |  | Day20;동사;별1 | 해커스 보카/Day 20 | incorporate, mix, unite |  | [kəmbáin] |
-| terminal | 마지막의 | All passengers are required to get off the train at the terminal station. | a terminal illness (불치의) | Day20;형용사;별1 | 해커스 보카/Day 20 | final, last, fatal, deadly |  | [tə́ːrmənl] |
+| terminal | 마지막의 / (병 등이) 불치의, 치명적인 | All passengers are required to get off the train at the terminal station. | a terminal illness (불치의) | Day20;형용사;별1 | 해커스 보카/Day 20 | final, last / fatal, deadly |  | [tə́ːrmənl] |
 | point out | 지적하다, 언급하다 | The article pointed out that more funding is needed for public education. |  | Day20;숙어;별1 | 해커스 보카/Day 20 | state, indicate, show |  |  |

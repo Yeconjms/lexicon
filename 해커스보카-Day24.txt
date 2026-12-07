@@ -38,7 +38,7 @@
 | unexpectedly | 뜻밖에 | The amateur chef's dishes were unexpectedly creative and delicious. |  | Day24;부사;별2 | 해커스 보카/Day 24 | surprisingly, unpredictably |  | [ʌ̀nikspéktidli] |
 | marginally | 조금 | Mars rotates marginally slower than the Earth, so one day lasts 24.6 hours. | marginal (미미한) = minor, insignificant | Day24;부사;별2 | 해커스 보카/Day 24 | slightly, somewhat, a little |  | [máːrdʒinli] |
 | infrequent | 드문 | Lately, Sylvia's trips home to see her parents have been infrequent due to financial difficulties. |  | Day24;형용사;별2 | 해커스 보카/Day 24 | uncommon, rare, unusual |  | [infríːkwənt] |
-| capacity | 능력, 재능 | Thomas Jefferson, the third US president, had a great capacity for leadership. | the capacity of a dam (용적) | Day24;명사;별2 | 해커스 보카/Day 24 | ability, talent, flair, volume, dimension |  | [kəpǽsəti] |
+| capacity | 능력, 재능 / 용적, 수용력 | Thomas Jefferson, the third US president, had a great capacity for leadership. | the capacity of a dam (용적) | Day24;명사;별2 | 해커스 보카/Day 24 | ability, talent, flair / volume, dimension |  | [kəpǽsəti] |
 | conceive | 상상하다 | According to a popular story, Newton conceived the idea of gravity while sitting under an apple tree. |  | Day24;동사;별2 | 해커스 보카/Day 24 | imagine, envision, visualize |  | [kənsíːv] |
 | immobile | 움직이지 못하는, 정지한 | The immobile truck caused a traffic jam during rush hour this morning. |  | Day24;형용사;별2 | 해커스 보카/Day 24 | unable to move, motionless |  | [imóubəl] |
 | milestone | 획기적인 사건 | The movie Toy Story was a milestone for the computer graphics industry. |  | Day24;명사;별2 | 해커스 보카/Day 24 | significant event, important event |  | [máilstòun] |
@@ -54,7 +54,7 @@
 | emergency | 위기, 비상 사태 | A food shortage due to poor crops has created a national emergency. |  | Day24;명사;별1 | 해커스 보카/Day 24 | crisis, exigency |  | [imə́ːrdʒənsi] |
 | gain | 증가 | Stockholders were pleased that their stocks showed a gain in value. |  | Day24;명사;별1 | 해커스 보카/Day 24 | increase, rise, growth, augmentation |  | [gein] |
 | signal | 신호를 보내다 | The police officer signaled for traffic to move on. |  | Day24;동사;별1 | 해커스 보카/Day 24 | cue, indicate, communicate, gesture, motion |  | [sígnəl] |
-| issue | 문제, 논점 | Many health professionals warn that childhood obesity is becoming a serious issue in the US. | issue the court's decision (발표하다) | Day24;명사;별1 | 해커스 보카/Day 24 | matter, point, question, announce, proclaim |  | [íʃuː] |
+| issue | 문제, 논점 / 발표하다 | Many health professionals warn that childhood obesity is becoming a serious issue in the US. | issue the court's decision (발표하다) | Day24;명사;별1 | 해커스 보카/Day 24 | matter, point, question / announce, proclaim |  | [íʃuː] |
 | obliterate | 지우다 | The thief obliterated evidence of his crime by destroying the surveillance video footage. |  | Day24;동사;별1 | 해커스 보카/Day 24 | delete, erase, efface |  | [əblítərèit] |
 | in addition | 게다가 | Online gambling is highly addictive and risky. In addition, it is illegal. |  | Day24;숙어;별1 | 해커스 보카/Day 24 | moreover |  |  |
 | at the same time | 동시에, 함께 | In ice dancing, skaters usually jump at the same time. |  | Day24;숙어;별1 | 해커스 보카/Day 24 | simultaneously |  |  |
