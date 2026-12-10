@@ -520,6 +520,10 @@ label.sw span{display:block;font-size:12px;color:var(--muted);margin-top:2px;lin
 .goaltext b{display:block;font-size:16px;font-weight:700;line-height:1.4;}
 .goaltext span{display:block;font-size:12.5px;color:var(--muted);line-height:1.6;margin-top:3px;}
 .combo{font-family:var(--mono);font-size:11px;font-weight:700;color:var(--star-deep);}
+/* 지금 카드의 Day. **배경도 테두리도 두지 않는다** — 머리글은 한 줄짜리 작은 글이고
+   거기에 알약을 하나 더 얹으면 카드 위가 어수선해진다. 교재 화면과 같은 초록으로만 구별한다 */
+.daynow{color:var(--green);}
+.daynow::after{content:" · ";color:var(--muted);}
 
 /* ── 통계 ── */
 .diag b{display:block;font-family:var(--serif);font-size:20px;line-height:1.4;}
@@ -2674,15 +2678,34 @@ const viewKey = () => view
 let soloDays=[], soloHide="", soloAll=false, soloTab="study";   // soloHide: "" | "mean" | "word"
 
 /** 그 팩 바로 아래 묶음들 (Day 01, Day 02 …) */
+/** 그 카드가 속한 **전용 화면의 묶음**(= Day). `해커스 보카/Day 03/x` 처럼
+    더 깊어도 `해커스 보카/Day 03` 으로 올려 준다.
+    **`soloGroups()` 와 같은 규칙이어야 한다** — 따로 적으면 달력 칩과
+    학습 화면 머리글이 서로 다른 날을 가리킨다 */
+function soloGroupOf(pack){
+  const root=D.s.soloPack; if(!root) return "";
+  const p=String(pack||"");
+  if(p!==root && p.indexOf(root+"/")!==0) return "";
+  const rest=p.slice(root.length).replace(/^\//,"");
+  return rest ? root+"/"+rest.split("/")[0] : root;
+}
 function soloGroups(){
   const root=D.s.soloPack; if(!root) return [];
   const set=new Set();
-  active().forEach(c=>{
-    if(!inPack(c,root)) return;
-    const rest=c.pack.slice(root.length).replace(/^\//,"");
-    set.add(rest ? root+"/"+rest.split("/")[0] : root);
-  });
+  active().forEach(c=>{ const g=soloGroupOf(c.pack); if(g) set.add(g); });
   return [...set].sort();
+}
+/** 묶음의 **짧은 이름**을 만드는 것을 한 곳에 둔다. 묶음 목록을 한 번만 세고
+    `lab()` 을 돌려주므로, 칩 30개를 그릴 때 카드를 30번 훑지 않는다.
+    전용 화면(`viewSolo`)과 학습 화면 머리글이 **같은 말을 쓰게 하는 것**이 목적이다 */
+function soloLabeler(){
+  const root=D.s.soloPack||"";
+  const groups=soloGroups();
+  const labels=soloLabels(groups, root);
+  const dayish = labels.length>0 && labels.every(l=>/^\d+$/.test(l));
+  const lab = g => { const i=groups.indexOf(g);
+    return i<0 ? soloShort(g) : (dayish ? "Day "+labels[i] : labels[i]); };
+  return { groups, labels, dayish, lab };
 }
 /** 하위 팩 이름을 **격자에 들어갈 길이로** 줄입니다.
     `해커스 보카/Day 01` → `01`, `토플/토플_고고학` → `고고학`.
@@ -2709,16 +2732,12 @@ function viewSolo(done){
   const root=D.s.soloPack;
   if(!root) return '<div class="panel"><div class="empty"><h3>따로 공부할 팩이 없습니다</h3>'
     +'<p>설정 → 하루 학습량에서 정할 수 있습니다.</p></div></div>';
-  const groups=soloGroups();
-  const labels=soloLabels(groups, root);
   /* 하위 팩이 날짜 번호인지(해커스 보카) 주제 묶음인지(토플_고고학)에 따라
-     문구를 바꿉니다. "3 / 5일" 처럼 날이 아닌 것을 날로 부르면 틀린 말이 됩니다 */
-  const dayish = labels.length>0 && labels.every(l=>/^\d+$/.test(l));
+     문구를 바꿉니다. "3 / 5일" 처럼 날이 아닌 것을 날로 부르면 틀린 말이 됩니다.
+     **이름 짓기는 `soloLabeler()` 한 곳입니다** — 학습 화면 머리글이 같은 것을 씁니다 */
+  const LB=soloLabeler();
+  const groups=LB.groups, labels=LB.labels, dayish=LB.dayish, lab=LB.lab;
   const unit = dayish ? "일" : "개";
-  /* 화면에 쓸 짧은 이름. 날짜면 `Day` 를 되붙이고, 주제 묶음이면 공통 머리말을
-     뗀 그대로 씁니다 — `토플_고고학` 은 화면 제목이 이미 `토플` 이라 겹칩니다 */
-  const lab = g => { const i=groups.indexOf(g);
-    return i<0 ? soloShort(g) : (dayish ? "Day "+labels[i] : labels[i]); };
   const sel=soloDays.filter(d=>groups.includes(d));
   /* 아무것도 안 고르면 **오늘의 Day 하나**가 기본입니다.
      30일치를 통째로 내주면 1,000장이 넘어 Day 단위 학습이 무너집니다.
@@ -3072,11 +3091,25 @@ function viewCard(){
       +'<button class="btn ghost" data-a="giveup">모르겠음</button></div>';
   }
 
-  const kindLabel = S.kind==="focus"?"오답 집중" : S.kind==="sweep"?("훑기 · "+(S.pack||"전체")) : "복습";
+  /* **훑기 머리글에 팩을 그대로 이어 붙이면 안 됩니다.** 교재에서 여러 날을
+     고르면 `S.pack` 이 배열이라 `훑기 · 해커스 보카/Day 01,해커스 보카/Day 02` 가
+     됩니다. 하나면 끝 이름만, 여럿이면 개수로 적습니다 */
+  const packLabel = p => !p ? "전체"
+    : Array.isArray(p) ? (p.length===1 ? soloShort(p[0]) : p.length+"개 묶음")
+    : soloShort(p);
+  const kindLabel = S.kind==="focus"?"오답 집중" : S.kind==="sweep"?("훑기 · "+packLabel(S.pack)) : "복습";
   const leftToday = S.kind==="review" ? (dueToday().length+freshList().length) : 0;
+  /* **여러 날을 이어서 외울 때는 지금 카드가 몇 일자인지 적습니다.**
+     사용자가 "암기 중인 단어가 몇 일자에 해당하는지 안 뜨는 게 불편하다" 고 했습니다.
+     **한 날만 고른 세션에는 안 붙입니다** — 시작 단추에 이미 적혀 있어 군더더기입니다.
+     줄을 새로 만들지 않고 머리글 오른쪽 숫자 앞에 넣으므로 카드 높이는 그대로입니다 */
+  const dayNow = (Array.isArray(S.pack) && S.pack.length>1)
+    ? soloLabeler().lab(soloGroupOf(c.pack)) : "";
   const stage = '<div class="stagehead"><span>'+esc(kindLabel)+' · '+label
     +((S.combo||0)>=3?'<span class="combo" style="margin-left:8px">★ 연속 '+S.combo+'</span>':'')+'</span>'
-    +'<span class="mono">'+(S.idx+1)+' / '+S.queue.length
+    +'<span class="mono">'
+    +(dayNow?'<span class="daynow">'+esc(dayNow)+'</span>':'')
+    +(S.idx+1)+' / '+S.queue.length
     +(leftToday>S.queue.length?(' · 오늘 '+leftToday):'')+'</span></div>'
     +'<div class="flipwrap'+(S.flipped&&!S.animate?" flipped":"")+'" id="flipwrap">'
     +'<div class="face front" data-a="'+(typing?"":"flip")+'">'+front+'</div>'
