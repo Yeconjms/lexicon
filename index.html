@@ -985,7 +985,7 @@ const publicSettings = s => {
   SECRET_KEYS.forEach(k => delete o[k]);
   return o;
 };
-let D = { v:2, cards:[], log:{}, packs:[], del:{}, packDel:{}, packMeta:{}, s:{...DEFAULTS} };
+let D = { v:2, cards:[], log:{}, packs:[], del:{}, delId:{}, packDel:{}, packMeta:{}, s:{...DEFAULTS} };
 let view = "study", lastView = "study";
 
 function load(){
@@ -1013,6 +1013,7 @@ function fixLoaded(){
        학습 일정과 무관하고 단어장 줄 색과 예문 표시에만 씁니다 */
     if(c.mark===undefined) c.mark=0; });
   if(!D.packDel) D.packDel = {};
+  if(!D.delId) D.delId = {};
   migrateLog(); syncPacks(); autoSolo();
   /* 당긴 것이 있으면 바로 저장합니다. 안 하면 `updatedAt` 만 올려 둔 채 끝나
      열 때마다 같은 카드를 다시 만집니다 (결과는 같지만 동기화에 군더더기입니다) */
@@ -1246,7 +1247,7 @@ async function authDo(){
 /** 로그인 직후 — 이 기기 단어장을 계정으로 옮기거나, 남의 것이면 섞지 않습니다 */
 async function afterLogin(){
   if(D.s.ownerUid && D.s.ownerUid !== AUTH.uid){
-    D.cards = []; D.log = {}; D.packs = []; D.del = {};
+    D.cards = []; D.log = {}; D.packs = []; D.del = {}; D.delId = {};
   }
   D.s.ownerUid = AUTH.uid;
   D.s.pushSig = "";
@@ -1275,7 +1276,7 @@ let syncErrMsg = "";   // 머리말의 경고를 눌렀을 때 보여줄 마지�
 function payloadJSON(){
   /* 시각 같은 매번 달라지는 값을 넣으면 "바뀐 게 없는데도" 매번 올리게 됩니다 */
   return JSON.stringify({v:2, cards:D.cards, log:D.log, packs:D.packs,
-    del:D.del, packDel:D.packDel, packMeta:D.packMeta});
+    del:D.del, delId:D.delId, packDel:D.packDel, packMeta:D.packMeta});
 }
 /** 내용이 같은지만 보면 되므로 짧은 지문이면 충분합니다 */
 function sig(s){
@@ -1297,33 +1298,59 @@ function mergeData(p){
   for(const w in theirDel)
     if((theirDel[w]||0) > (D.del[w]||0)) D.del[w] = theirDel[w];
 
-  /* 다른 기기에서 지운 단어는 여기서도 없앱니다.
-     단, 지운 뒤에 다시 만들어진 카드는 살려둡니다 */
-  D.cards = D.cards.filter(c=>{
-    const t = D.del[(c.word||"").toLowerCase()];
-    return !(t && (c.createdAt||0) <= t);
-  });
+  /* **id 묘비** — 같은 단어 카드가 둘일 때 **그중 한 장만** 지운 기록입니다.
+     단어 묘비(`D.del`)는 그 단어 카드를 **전부** 지우므로 그 경우에 쓸 수 없습니다.
+     `id` 는 병합에서 다시 발급하지 않으므로 기기 사이에서 그대로 통합니다 */
+  if(!D.delId) D.delId = {};
+  const theirDelId = p.delId||{};
+  for(const k in theirDelId)
+    if((theirDelId[k]||0) > (D.delId[k]||0)) D.delId[k] = theirDelId[k];
 
-  const byWord = new Map(D.cards.map(c=>[(c.word||"").toLowerCase(), c]));
+  /* 다른 기기에서 지운 카드는 여기서도 없앱니다.
+     단, 지운 뒤에 다시 만들어진 카드는 살려둡니다 */
+  const buried = c => {
+    const made = c.createdAt||0;
+    const tw = D.del[(c.word||"").toLowerCase()], ti = D.delId[c.id];
+    return !!((tw && made <= tw) || (ti && made <= ti));
+  };
+  D.cards = D.cards.filter(c=>!buried(c));
+
+  /* 묘비에 걸리지 않은 것만 추립니다. **개수를 세기 전에** 걸러야
+     이미 지워진 쌍둥이 때문에 "둘이다" 로 잘못 세지 않습니다 */
+  const alive = p.cards.filter(inc=>!!(inc.word||"") && !buried(inc));
+
+  /* **단어로 짝을 찾는 것은 양쪽 모두 그 단어가 한 장일 때만 합니다.**
+     예전에는 `byWord` 가 단어마다 카드 하나만 담아서, 같은 단어 카드가 두 장이면
+     들어온 카드가 **엉뚱한 장에 합쳐져** 한 장이 다른 장을 덮었습니다.
+     둘 이상이면 짝을 추측하지 않고 `id` 로만 맞춥니다 — 못 찾으면 새 카드로
+     받으므로 **쌍둥이가 기기 사이로 그대로 건너갑니다.**
+     단어로 찾는 본래 뜻(두 기기에서 따로 만든 같은 단어는 `id` 가 다르다)은
+     그 경우 양쪽 다 한 장이므로 그대로 살아 있습니다 */
+  const countWords = list => { const m = new Map();
+    list.forEach(c=>{ const w=(c.word||"").toLowerCase();
+      if(w) m.set(w, (m.get(w)||0)+1); }); return m; };
+  const myN = countWords(D.cards), theirN = countWords(alive);
+  const byWord = new Map();
+  D.cards.forEach(c=>{ const w=(c.word||"").toLowerCase();
+    if(w && myN.get(w)===1) byWord.set(w, c); });
   const byIdx  = new Map(D.cards.map(c=>[c.id, c]));
   let add=0, upd=0;
 
-  p.cards.forEach(inc=>{
+  alive.forEach(inc=>{
     const w = (inc.word||"").toLowerCase();
-    if(!w) return;
-    const killed = D.del[w];
-    if(killed && (inc.createdAt||0) <= killed) return;   // 여기서 지운 단어는 다시 받지 않습니다
 
     /* id 가 같아도 단어가 다르면 다른 카드입니다 */
     let cur = byIdx.get(inc.id);
     if(cur && (cur.word||"").toLowerCase() !== w) cur = null;
-    if(!cur) cur = byWord.get(w);
+    if(!cur && myN.get(w)===1 && theirN.get(w)===1) cur = byWord.get(w);
 
     if(!cur){
       const made = Object.assign(newCard({}), inc);
       if(byIdx.has(made.id)) made.id = uid();
       if(!made.updatedAt) made.updatedAt = made.createdAt||0;
-      D.cards.push(made); byWord.set(w, made); byIdx.set(made.id, made);
+      D.cards.push(made); byIdx.set(made.id, made);
+      myN.set(w, (myN.get(w)||0)+1);
+      if(myN.get(w)===1) byWord.set(w, made); else byWord.delete(w);
       add++; return;
     }
 
@@ -1385,6 +1412,7 @@ function mergeData(p){
   /* 오래된 삭제 기록은 정리합니다 */
   const cut = Date.now() - TOMB;
   for(const w in D.del) if(D.del[w] < cut) delete D.del[w];
+  for(const k in D.delId) if(D.delId[k] < cut) delete D.delId[k];
 
   /* **팩 묘비를 합칩니다.** 늦게 지운 쪽을 따릅니다 */
   if(!D.packDel) D.packDel={};
@@ -3673,23 +3701,24 @@ function importPanel(){
             + '<b>있는 카드 채우기</b> — 카드는 한 장 그대로 두고 <b>비어 있던 칸에만</b> '
             + '새 내용을 넣습니다. 이미 적어 둔 뜻·예문은 덮어쓰지 않고, 외운 기록도 그대로입니다. '
             + '넣으려는 팩이 지금 팩과 다르면 카드를 옮기지 않고 그 이름을 <b>태그</b>로만 붙입니다.<br>'
-            + '<b>새 카드로 넣기</b> — 같은 단어 카드가 두 장이 됩니다. 아래 빨간 글을 보세요.')
+            + '<b>새 카드로 넣기</b> — 같은 단어 카드가 두 장이 됩니다. 두 장은 '
+            + '서로 **다른 카드**라 따로 외우고 따로 지워지며, 다른 기기에도 두 장으로 갑니다.')
         + '<div class="dupsel">'
         + [["skip","넣지 않기","단어장은 지금 그대로입니다"],
            ["fill","있는 카드 채우기","비어 있던 뜻·예문만 새로 들어갑니다 · 외운 기록은 그대로"],
-           ["add","새 카드로 넣기","같은 단어가 두 장이 됩니다 · 권하지 않습니다"]]
+           ["add","새 카드로 넣기","같은 단어를 두 번 외우게 됩니다"]]
           .map(o => '<button class="dupopt' + (dMode===o[0] ? ' on' : '')
             + '" data-a="dup-mode" data-k="' + o[0] + '">'
             + '<b>' + o[1] + '</b><span>' + o[2] + '</span></button>').join("")
         + '</div>'
         + (dMode === "add"
-            /* **"한 장을 지우면 둘 다 지워집니다" 는 2026-12 에 틀린 말이 됐습니다** —
-               `tombGone()` 이 같은 단어가 남아 있으면 묘비를 안 적습니다. 그대로 두면
-               고친 동작을 사용자가 알 길이 없어 "수정이 안 됐다" 가 됩니다.
-               덮어쓰기 위험은 그대로라 `권하지 않습니다` 는 유지합니다 */
-            ? '<p class="dupwarn">같은 단어가 두 장이면 <b>다른 기기와 맞출 때 한 장이 다른 장을 '
-              + '덮을 수 있고</b>, 한 장만 골라 지워도 <b>그 삭제는 다른 기기로 넘어가지 '
-              + '않습니다.</b><br>'
+            /* **동기화 쪽 경고는 2026-12 에 없앴습니다** — 사용자가 "무슨 말인지
+               모르겠다 · 발생 안 하게 하면 안 되냐" 고 해서 경고하는 대신 고쳤습니다.
+               `mergeData()` 가 양쪽 다 한 장일 때만 단어로 짝을 찾고(덮어쓰기 없음),
+               `tombGone()` 이 id 묘비를 적습니다(삭제가 퍼집니다).
+               남은 것은 **같은 단어를 두 번 외우게 된다**는 사실뿐이고, 그건
+               사용자가 고른 것이라 경고가 아니라 안내로 적습니다 */
+            ? '<p class="dupwarn">카드가 두 장이면 <b>같은 단어를 두 번 외우게 됩니다.</b><br>'
               + '팩만 다르게 두고 싶은 것이라면 <b>있는 카드 채우기</b>를 쓰세요 — '
               + '카드는 한 장이고 새 팩 이름이 태그로 남습니다.</p>'
             : '')
@@ -5760,22 +5789,22 @@ async function bookAutoCheck(){
 /** 이미 있는 카드에 가져온 내용을 **덮어쓰지 않고** 합칩니다.
     빈 칸만 채우고 태그를 더하며, 진도(seen·interval·due)는 건드리지 않습니다.
     팩은 한 곳만 가질 수 있으므로, 다른 팩으로 들어온 것은 **태그로 남깁니다** —
-    카드를 두 장으로 늘리면 기기 간 병합에서 한 장이 다른 장을 덮습니다 */
-/** 지운 카드의 묘비를 남긴다 — **같은 단어 카드가 하나도 안 남았을 때만.**
- *  `D.del` 은 단어(소문자)가 열쇠라 `mergeData()` 가 그 단어 카드를 **전부** 지웁니다.
- *  그래서 "새 카드로 넣기" 로 같은 단어를 두 장 만든 뒤 한 장만 지우면, 묘비 때문에
- *  **남겨 둔 장까지 같이 사라졌습니다.** 지금은 남은 장이 있으면 묘비를 안 적습니다.
- *  **그 대가는 그 삭제가 다른 기기로 안 퍼진다는 것**이고, 화면에 그대로 적어 줍니다.
- *  `D.cards` 에서 뺀 **뒤에** 부를 것 — 남았는지를 지금 목록으로 판정합니다.
- *  @returns {string[]} 같은 단어가 남아 묘비를 못 남긴 단어들 */
-function tombGone(words){
+    카드를 두 장으로 늘리면 같은 단어를 두 번 외우게 됩니다 */
+/** 지운 카드의 묘비를 남깁니다. **두 가지를 가려 씁니다.**
+ *  - 그 단어 카드가 **하나도 안 남았으면** 단어 묘비(`D.del`)입니다. 기기마다
+ *    `id` 가 다르게 만들어진 같은 단어도 함께 지워야 하기 때문입니다.
+ *  - **같은 단어 카드가 남아 있으면** id 묘비(`D.delId`)입니다. 단어 묘비는 그
+ *    단어 카드를 전부 지우므로, 그대로 쓰면 남겨 둔 장까지 같이 사라집니다.
+ *  `mergeData()` 가 둘 다 읽으므로 **어느 쪽이든 다른 기기로 퍼집니다.**
+ *  `D.cards` 에서 뺀 **뒤에** 부를 것 — 남았는지를 지금 목록으로 판정합니다. */
+function tombGone(cards){
   const now=Date.now();
+  if(!D.delId) D.delId={};
   const left=new Set(D.cards.map(c=>(c.word||"").toLowerCase()).filter(Boolean));
-  const kept=[];
-  [...new Set(words.map(w=>String(w||"").toLowerCase()).filter(Boolean))].forEach(w=>{
-    if(left.has(w)) kept.push(w); else D.del[w]=now;
+  (cards||[]).forEach(c=>{
+    const w=String((c&&c.word)||"").toLowerCase(); if(!w) return;
+    if(left.has(w)) D.delId[c.id]=now; else D.del[w]=now;
   });
-  return kept;
 }
 /** 같은 단어 카드가 이것 말고 또 있는가 (확인창 문구를 맞추려고 미리 봅니다) */
 const hasTwin = c => !!c && D.cards.some(x=>x.id!==c.id
@@ -6020,23 +6049,23 @@ document.addEventListener("click", e=>{
     if(!cs.length) return;
     const names=cs.slice(0,8).map(c=>c.word).join(", ")
       + (cs.length>8 ? " 외 "+(cs.length-8)+"개" : "");
-    /* 고른 것 중 **같은 단어 카드가 따로 남는** 것이 몇인지 미리 셉니다 */
+    /* 고른 것 중 **같은 단어 카드가 따로 남는** 것이 몇인지 미리 셉니다.
+       `hasTwin()` 이 아니라 **고른 것 밖에** 남는지를 봅니다 — 쌍둥이를 둘 다
+       골랐으면 그 단어는 통째로 사라지므로 단어 묘비가 맞습니다 */
     const twins=cs.filter(c=>D.cards.some(x=>!wbPick.has(x.id)
       && (x.word||"").toLowerCase()===(c.word||"").toLowerCase())).length;
     askYes(cs.length+"개 지울까요?",
       names+"\n\n이 단어와 학습 기록이 사라집니다. 다른 기기에서도 지워지고 되돌릴 수 없습니다."
       + (twins ? "\n\n그중 "+twins+"개는 같은 단어 카드가 한 장 더 있습니다. "
-          + "고른 카드만 지우고 남은 장은 그대로 둡니다 — 대신 그 "+twins+"개는 "
-          + "다른 기기로 넘어가지 않습니다." : "")
+          + "고른 카드만 지우고 남은 장은 그대로 둡니다." : "")
       + "\n\n잠깐 쉬어가려는 것이라면 '복습에서 빼기' 를 쓰세요.", "삭제", true)
       .then(ok=>{ if(!ok) return;
         const gone=new Set(cs.map(c=>c.id));
         D.cards=D.cards.filter(c=>!gone.has(c.id));
         /* **뺀 뒤에** 묘비를 적습니다 — 같은 단어가 남았는지를 지금 목록으로 봅니다 */
-        const kept=tombGone(cs.map(c=>c.word));
+        tombGone(cs);
         wbPick=new Set(); wbSel=false; save(); render();
-        toast(cs.length+"개 지웠습니다"
-          + (kept.length ? " · "+kept.length+"개는 같은 단어 카드가 남아 이 기기에서만 지웠습니다" : "")); });
+        toast(cs.length+"개 지웠습니다"); });
     return; }
   if(a==="solo-all"){ soloAll=!(soloAll||soloDays.length); soloDays=[]; render(); return; }
   if(a==="solo-tab"){ soloTab=t.dataset.k; render(); window.scrollTo(0,0); return; }
@@ -6169,15 +6198,14 @@ document.addEventListener("click", e=>{
       formAuto=false; syncPacks(); save(); render(); toast("저장했습니다");
     };
     /* 고치는 중에도 검사합니다. 예전에는 `!editing` 이라, 이름을 이미 있는 단어로 바꾸면
-       경고 없이 같은 단어가 둘이 됐습니다. 병합과 묘비가 단어(소문자)를 열쇠로 쓰기 때문에
-       같은 단어가 둘이면 다른 기기와 맞출 때 하나가 다른 하나를 덮습니다.
-       (하나를 지울 때 묘비가 둘 다 지우던 것은 `tombGone()` 으로 막았습니다.) */
+       경고 없이 같은 단어가 둘이 됐습니다. 지금은 두 장이어도 기기 간에 안전하지만
+       (`tombGone()` · `mergeData()` 참고), **같은 단어를 두 번 외우게 되는 것**은
+       그대로라 알려 주고 사용자가 고르게 합니다 */
     const dup = D.cards.find(c=>c.word.toLowerCase()===w.toLowerCase() && c.id!==editing);
     if(dup){
       askYes("'"+w+"' — 이미 있는 단어입니다",
         (dup.pack?("'"+dup.pack+"' 팩에 "):"")+"뜻: "+(dup.meaning||"(없음)")
-        +"\n\n같은 단어가 둘이 되면 다른 기기와 맞출 때 하나가 다른 하나를 덮습니다."
-        +(editing?"":"\n또 같은 단어를 두 번 외우게 됩니다."),
+        +"\n\n그대로 두면 카드가 두 장이 되어 같은 단어를 두 번 외우게 됩니다.",
         editing?"그래도 바꾸기":"그래도 추가")
         .then(ok=>{ if(ok) commit(); });
       return;
@@ -6209,20 +6237,19 @@ document.addEventListener("click", e=>{
   if(a==="del"){
     /* 한 번 눌리면 바로 사라지고 되돌릴 수 없으므로 한 번 묻습니다 */
     const gone=byId(t.dataset.id); if(!gone) return;
-    /* 같은 단어 카드가 또 있으면 **이 장만** 지웁니다. 문구도 그에 맞춰 바꿉니다 —
-       "다른 기기에서도 지워집니다" 가 그 경우에는 거짓말이 됩니다 */
+    /* 같은 단어 카드가 또 있으면 **이 장만** 지웁니다 — `tombGone()` 이 id 묘비를
+       적으므로 **다른 기기에서도 이 장만** 지워집니다. 문구도 그에 맞춥니다 */
     const twin=hasTwin(gone);
     askYes("'"+gone.word+"' 지울까요?",
       (twin
-        ? "이 카드만 지웁니다. 같은 단어 카드가 한 장 더 있어 그 장은 그대로 남습니다.\n"
-          + "같은 단어를 지웠다고 적어 두면 남은 장까지 사라지므로 적지 않습니다 — "
-          + "그래서 이 삭제는 다른 기기로 넘어가지 않습니다."
+        ? "이 카드만 지웁니다. 같은 단어 카드 한 장은 그대로 남습니다.\n"
+          + "다른 기기에서도 이 카드만 지워지고 되돌릴 수 없습니다."
         : "이 단어와 학습 기록이 사라집니다. 다른 기기에서도 지워지고 되돌릴 수 없습니다.")
       + "\n\n잠깐 쉬어가려는 것이라면 '복습에서 빼기' 를 쓰세요.", "삭제", true)
       .then(ok=>{ if(!ok) return;
         D.cards=D.cards.filter(c=>c.id!==gone.id);
-        const kept=tombGone([gone.word]); save(); render();
-        toast(kept.length ? "이 카드만 지웠습니다 — 같은 단어 카드는 남아 있습니다" : "지웠습니다"); });
+        tombGone([gone]); save(); render();
+        toast(twin ? "이 카드만 지웠습니다" : "지웠습니다"); });
     return; }
   if(a==="confirm"){ touch(byId(t.dataset.id)).auto=false; save(); render(); return; }
   if(a==="say-w"){ speak(byId(t.dataset.id).word); return; }
@@ -6278,7 +6305,7 @@ document.addEventListener("click", e=>{
   if(a==="export"){
     /* 토큰과 API 키는 빼고 내보냅니다. 백업 파일을 남에게 주거나 잃어버려도 안전해야 합니다 */
     const safe = {v:2, cards:D.cards, log:D.log, packs:D.packs, del:D.del,
-                  packMeta:D.packMeta, s:publicSettings(D.s)};
+                  delId:D.delId, packMeta:D.packMeta, s:publicSettings(D.s)};
     const blob=new Blob([JSON.stringify(safe)],{type:"application/json"});
     const url=URL.createObjectURL(blob), link=document.createElement("a");
     link.href=url; link.download="lexicon-backup-"+dayKey()+".json"; link.click();
@@ -6370,7 +6397,7 @@ document.addEventListener("click", e=>{
           .then(()=>dbWrite("directory/"+AUTH.uid, {nick:"(탈퇴한 계정)", seen:Date.now()}).catch(()=>{}))
           .then(()=>idt("delete",{idToken:AUTH.idToken}))
           .then(()=>{ authClear(); setSolo(false);
-            D.cards=[]; D.log={}; D.packs=[]; D.del={}; D.s.ownerUid=""; D.s.pushSig="";
+            D.cards=[]; D.log={}; D.packs=[]; D.del={}; D.delId={}; D.s.ownerUid=""; D.s.pushSig="";
             save(); view="study"; render(); toast("계정을 지웠습니다"); })
           .catch(e=>toast("지우지 못했습니다: "+e.message)); });
     return; }
